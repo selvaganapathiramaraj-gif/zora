@@ -1,0 +1,19 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    database_url: str = "postgresql+psycopg:///zora_dev"
+    test_database_url: str = "postgresql+psycopg:///zora_test"
+    ollama_url: str = "http://localhost:11434"
+    # Changing this re-embeds every chunk; its dimension must match EMBEDDING_DIMENSION.
+    embedding_model: str = "nomic-embed-text"
+    # Reads client notes into requirements. Never decides plan eligibility.
+    llm_model: str = "qwen3:4b"
+    # Older data is flagged in every draft that uses it.
+    plan_facts_max_age_days: int = 90
+    help_pages_max_age_days: int = 30
+
+
+settings = Settings()

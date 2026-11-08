@@ -1,0 +1,43 @@
+# Feature names on https://www.zoho.com/procurement/pricing/ (read 2026-11-07). Names only, no availability.
+Supplier information management and digital onboarding
+Supplier segmentation
+Automated supplier scoring and evaluation [Coming soon]
+Supplier performance and risk management [Coming soon]
+Self-service vendor portal with collaborative chats
+Multi currency vendors
+Vendor credits
+Automated RFx management
+ePrice bidding
+RFQ scoring and evaluation [Early Access]
+Automated supplier ranking [Coming soon]
+Stakeholder notifications and collaboration
+Contract repository
+Contract details
+Contract audit log
+Renewal notifications
+Track contract spend
+Employee self service purchase request portal
+Product catalog management
+Create and manage purchase orders
+Automated RFQ to PO conversion
+Blanket purchase orders [Coming soon]
+Guided buying through punch-outs
+Invoice inbox
+Verify and receive delivery of goods and services
+AI powered invoice extract
+Pay via ACH with own Forte account (US only)
+Pay via ACH with new Forte account (US only)
+Connected banking (Only India)
+2-way, 3-way matching
+Partial/advance payments
+Batch payments
+Fixed asset management [Coming soon]
+Real time budget management
+Custom user roles
+Approval workflows
+Customization
+Audit trails
+Single sign-on (SSO)
+IP restriction and geo blocking
+Custom ERP Integrations
+Analytics

@@ -1,0 +1,39 @@
+product,feature,description,source
+Zoho Books,Users,Number of people who log in to use the system.,drafted
+Zoho Books,Locations,"Separate business locations or branches, such as offices in different cities, that each track their own transactions.",drafted
+Zoho Books,Customer portal,"Customers log in to view their transactions, accept quotes and pay invoices.",help_page
+Zoho Books,E-Way Bills,Generate GST e-way bills when transporting goods.,drafted
+Zoho Books,e-Invoicing,Report B2B invoices to the GST invoice registration portal (IRP) and get an IRN.,drafted
+Zoho Books,Sales approval,"Sales documents such as quotes, sales orders and invoices must be approved before they are sent.",drafted
+Zoho Books,Multi-currency invoicing,Associate a currency other than your base currency to customers and create transactions.,pricing_page
+Zoho Books,Vendor portal,"Vendors log in to view their transactions and upload their invoices or documents.",help_page
+Zoho Books,Budgeting,Set budgets for accounts and compare them with actual figures.,drafted
+Zoho Books,Fixed asset management,Track fixed assets and their depreciation.,drafted
+Zoho Books,Purchase approval,"Purchase documents such as purchase orders and bills must be approved before they proceed.",drafted
+Zoho Books,Timesheet and billing,Log time spent on projects and bill customers for the hours worked.,drafted
+Zoho Books,Custom modules,Create new kinds of records beyond the standard modules.,drafted
+Zoho Books,Warehouse management,Track stock separately in more than one warehouse. Not needed just to keep stock in one place.,drafted
+Zoho Books,Batch tracking,"Track items by batch or lot, for example with expiry dates. Not needed for ordinary stock tracking.",drafted
+Zoho Billing,Users,Number of people who log in to use the system.,drafted
+Zoho Billing,Locations,Manage transactions across branches in multiple locations.,pricing_page
+Zoho Billing,E-Invoicing,Report B2B invoices to the GST invoice registration portal (IRP) and get an IRN.,drafted
+Zoho Billing,Price lists,"Mark up, mark down or set customized pricing for specific group of customers",pricing_page
+Zoho Billing,Metered billing,Update usage details to the pending invoice before billing customers.,pricing_page
+Zoho Billing,Prepaid with drawdown,Deduct charges from prepaid balance as per usage.,pricing_page
+Zoho Billing,Add-ons,An additional feature or service that can be purchased along with a subscription plan.,help_page
+Zoho Billing,Prorated upgrade and downgrade,Charge or credit only for the remaining part of the billing period when a customer changes plan mid-cycle.,drafted
+Zoho Billing,Dunning rules,Automatic reminders and payment retries when a customer's payment fails.,drafted
+Zoho Billing,Coupon management,Discount codes that customers apply to their subscriptions.,drafted
+Zoho Billing,Revenue recognition rules,Recognise subscription revenue over the period the service is delivered.,drafted
+Zoho Billing,Sales approval,Set single or multiple approvers as needed.,pricing_page
+Zoho Billing,Custom modules,Create new kinds of records beyond the standard modules.,drafted
+Zoho Procurement,Employee self service purchase request portal,Staff raise purchase requests for the things they need.,drafted
+Zoho Procurement,Approval workflows,Requests and purchases go to approvers before they proceed.,drafted
+Zoho Procurement,Automated RFx management,Request quotes from several suppliers and compare their bids.,drafted
+Zoho Procurement,Real time budget management,Set budgets and flag or stop spending beyond them.,drafted
+Zoho Procurement,Self-service vendor portal with collaborative chats,"Suppliers log in to see purchase orders, submit bids and upload invoices.",drafted
+Zoho Procurement,Supplier information management and digital onboarding,Collect details and documents from new suppliers when adding them.,drafted
+Zoho Procurement,Invoice inbox,Receive supplier invoices in one inbox and turn them into bills.,drafted
+Zoho Procurement,"2-way, 3-way matching","Match a supplier's bill with the purchase order (2-way), and also with the goods received (3-way).",drafted
+Zoho Procurement,Batch payments,Pay many supplier bills at once.,drafted
+Zoho Procurement,Custom user roles,Control what each user can see and do.,drafted

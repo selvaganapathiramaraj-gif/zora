@@ -1,0 +1,143 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project status
+
+This repository is not a git repository yet. Ingestion (plan facts and help pages), embeddings, search, the agent, and the web page exist in `backend/`. 149 plan facts (38 features) were loaded on 2026-11-07 from `data/plan_facts/plan_facts.csv`; 140 matched the comparison pages exactly when cross-checked, and 9 where the page shows text ("Custom", "Basic", "2-way matching") were judged by the user. It holds three design documents:
+
+- [zoho_product_recommendation_agent_solution_document.md](zoho_product_recommendation_agent_solution_document.md): what to build first, the delivery order, and the decisions that resolve conflicts between the other two. Check this first; it takes precedence.
+- [zoho_product_recommendation_agent_production_sdd.md](zoho_product_recommendation_agent_production_sdd.md): the production architecture, including roles, schema, API, security, and deployment.
+- [zoho_product_recommendation_agent_system_design.md](zoho_product_recommendation_agent_system_design.md): the original blueprint, cited below as "the spec" with section numbers.
+
+The stack is Python, FastAPI, Pydantic, PostgreSQL with pgvector, Alembic, Pytest, React, and Docker Compose, with self-hosted LLM and embedding models behind configurable interfaces.
+
+## Commands
+
+Run from `backend/`. The first version runs natively (no Docker) against local PostgreSQL 18 with pgvector, using Python 3.12 in `.venv`. Databases: `zora_dev` and `zora_test`.
+
+```sh
+.venv/bin/python -m pytest -q                                   # all tests
+.venv/bin/python -m pytest tests/test_schema.py::test_name -q   # single test
+.venv/bin/alembic upgrade head                                  # apply migrations to zora_dev
+.venv/bin/alembic revision --autogenerate -m "message"          # new migration
+.venv/bin/alembic check                                         # models match migrations
+.venv/bin/python -m app.ingestion.plan_facts PATH --dry-run     # validate a plan-facts CSV
+.venv/bin/python -m app.ingestion.plan_facts PATH               # load it into zora_dev
+```
+
+```sh
+.venv/bin/python -m app.ingestion.documents data/sources/help_sources.csv          # fetch, clean, chunk help pages
+.venv/bin/python -m app.ingestion.documents data/sources/help_sources.csv --force  # rebuild chunks after a chunking change
+```
+
+`data/sources/help_sources.csv` is the approved page list. It accepts only `/in/` Zoho URLs and refuses pricing pages, and pages removed from it are retired from search. The run takes about 3 seconds per page and obeys robots.txt. Raw pages are saved in `data/raw/`, which is gitignored.
+
+```sh
+.venv/bin/python -m app.ingestion.embed                                   # embed new or changed chunks (run after documents)
+.venv/bin/python -m app.retrieval.search "question" --product "Zoho Books"  # try a search
+.venv/bin/python -m app.evaluation.retrieval                              # score search on data/evaluation/retrieval_questions.csv
+.venv/bin/python -m app.evaluation.retrieval data/evaluation/coverage_questions.csv --note "what changed"  # score and save to history
+```
+
+Each eval run is compared with the last saved run for the same question file, question by question. `--note` saves it to `data/evaluation/history.csv` (totals) and `question_history.csv` (each question's rank), with page and chunk counts, search settings, and a fingerprint of the question file. A changed fingerprint means answer lists were edited, so the scores are not directly comparable. Save a run before and after every change to chunking, embedding, or search.
+
+Embedding and search need Ollama running with `nomic-embed-text`. That model needs `search_document: ` and `search_query: ` prefixes, which `app/retrieval/embeddings.py` adds; never embed without them. Search is hybrid (vectors plus Postgres full-text search, merged by reciprocal rank fusion, keyword list at half weight), allows at most 2 chunks per page, and only searches current, approved, India chunks embedded by the configured model. Search always returns results, so callers must check `has_good_evidence()`, which compares the best meaning similarity with `MIN_SIMILARITY` for the embedding model (0.65 for `nomic-embed-text`, with a small margin). Recalibrate it after changing pages or the model. Re-ranking with small cross-encoders was tested (fastembed, 2026-11-07): it gained 1 of 45 questions at about 1.6 s per search, so it was not adopted.
+
+Run the retrieval evaluation before and after any change to chunking or search, and compare all three modes. There are two question files: `retrieval_questions.csv` (30, of which 4 are the user's own) and `coverage_questions.csv` (15, for pages added later). Claude wrote the rest from the page list, so they may favour Zoho's own wording. Questions from consultants are the real test, and tuning to this small set risks overfitting.
+
+When changing `chunking.py`, inspect real chunks, not just tests: Zoho's page markup (`.resource-content-wrap`, `.zfc-help-additional-data`, `.header-label-badge`) has already broken assumptions once. A change to cleaned text counts as a page change and flags any plan facts citing that page.
+
+```sh
+.venv/bin/python -m app.agent.run data/samples/sample_notes_1.txt --out report.md   # run the agent on notes (needs Ollama with qwen3:4b)
+```
+
+```sh
+.venv/bin/uvicorn app.web.main:app --host 127.0.0.1 --port 8000   # the web page, at http://127.0.0.1:8000
+```
+
+Every draft (web or command line) goes through `app/agent/observe.run_and_record`, which saves one `agent_runs` row (migration 0003) and one `zora.agent` log line: timings, models, data versions, counts, notice codes and plan outcomes. It must never store the notes, requirement wording, quotes, questions, or exception messages (only the exception class and failed step); `tests/test_observe.py` checks this. Recording failures are logged and never break a draft. Warnings are `Notice(code, message)`; only codes are recorded, so give every new guardrail its own code and a label in `app/web/stats.py`. `/stats` summarises recent runs; `/health` returns 503 unless the database, Ollama and both models are available.
+
+Guardrails (`app/agent/guardrails.py`, plain code, no model calls) each emit their own notice code: `possible_personal_data` (emails, Indian phone numbers, GSTIN, PAN; names the kind, never the value), `instruction_like_text`, `model_product_claim` (removes questions and unknowns in which the model states a Zoho product or price fact, and flags such requirement wording), `unused_count` (a count of users or locations in the notes that no requirement carries; the report adds a caution under the recommendation), `evidence_example_amounts` (help-page amounts are examples, not Zoho prices), and `stale_plan_facts` and `stale_help_pages` (limits in settings: 90 and 30 days). Each has tests for what it must catch and for ordinary notes it must not flag; add both kinds when changing a pattern.
+
+The React front end is in `frontend/` (Vite, React 19, TypeScript, Tailwind 4, Vitest). Run from `frontend/`:
+
+```sh
+npm run dev      # http://127.0.0.1:5173/app/, forwarding /api to the FastAPI server on port 8000
+npm test         # Vitest
+npm run lint
+npm run build    # writes frontend/dist, which FastAPI serves at http://127.0.0.1:8000/app/ (restart uvicorn after building)
+```
+
+It calls `/api/drafts` (POST notes, returns the assessment as JSON from `app/agent/serialize.py`), `/api/stats` and `/api/health`. `src/types.ts` mirrors `serialize.py`; change both together. It must render model and note text only as React text (no `dangerouslySetInnerHTML`), link only `http(s)` URLs via `safeUrl`, and keep notes in component state only (never browser storage); `Report.test.tsx` and `DraftPage.test.tsx` check these. The progress steps are estimated from elapsed time, because the server does not report progress yet (that needs the background-job worker from the minimal release).
+
+The original server-rendered page (`app/web/main.py`) at `/` is kept until the React app replaces it: one form, paste notes, get the report. It binds to localhost only, runs one draft at a time (the model needs most of the 8 GB), renders the report with raw HTML disabled so notes and model output cannot inject script, and never stores or logs notes. Tests inject a fake assessment through `create_app(assess)`.
+
+The agent (`app/agent/`) runs fixed steps: `extract` (LLM reads notes into requirements, constrained to a JSON schema whose feature names come only from loaded plan facts; code checks quotes against the notes and drops unknown features), `eligibility` (code only, per the solution document's outcome table; unknown, missing or `needs_review` facts fail closed), `evidence` (search plus `has_good_evidence`), and `report` (plain code, always a draft for consultant review). `pipeline.py` wires them together. Notes are not stored or logged; only a fingerprint is kept. Until plan facts are loaded, every requirement is reported as not checked. `data/samples/` holds fictional notes only.
+
+```sh
+.venv/bin/python -m app.ingestion.feature_descriptions --dry-run   # check data/plan_facts/feature_descriptions.csv
+.venv/bin/python -m app.ingestion.feature_descriptions             # load it (after plan facts)
+```
+
+`feature_descriptions.csv` explains what each catalogue feature means, so the model maps notes to the right feature (for example, one warehouse is not "Warehouse management"). Descriptions never say which plans include a feature. Its `source` column marks `pricing_page`, `help_page`, or `drafted` (written by Claude; needs review). `unit_synonyms.csv` lets "2 offices" be checked against a "locations" limit. A quantity is kept only if its number is in the requirement's checked quote, and any stated quantity is treated as a hard limit even if the model marked it optional (a 5-user plan cannot serve 8 users). With `qwen3:4b`, prompt changes shift extraction errors around rather than removing them, so judge prompt changes with an extraction evaluation, not one sample.
+
+The CSV format is in `data/plan_facts/plan_facts.template.csv`. Always load the complete file: facts absent from it are flagged `needs_review`. A flag clears only when the fact is reloaded with a newer `verified_at`.
+
+Tests migrate `zora_test` from scratch and downgrade it afterwards, so never point `TEST_DATABASE_URL` at a database with data in it.
+
+## Current first version
+
+Build the "Current first version" section of the solution document: one agent with fixed steps, covering Zoho Books, Zoho Procurement, and Zoho Billing, with no cost calculation. It overrides pricing, ranking, worker, role, and Docker guidance elsewhere until that version is complete. A code check against the plan-feature table is still required.
+
+## What is being built
+
+A decision-support tool for Zoho partner consultants. It turns client meeting notes into structured requirements, then recommends Zoho products and subscription plans with estimated costs, evidence, and caveats. A consultant reviews every recommendation; the system does not replace them.
+
+## Core architecture rule
+
+**The LLM understands and explains. RAG supplies evidence. Structured data and deterministic code decide.**
+
+| Concern | Handled by | Never by |
+|---|---|---|
+| Parsing client language, writing explanations | LLM | |
+| Supporting documentation, feature purpose | RAG | Enforcing constraints |
+| Plan eligibility, feature availability, limits | Rules engine over PostgreSQL | LLM or RAG |
+| License quantities, prices, totals | Deterministic pricing calculator | LLM |
+
+## Recommendation pipeline
+
+One orchestrated workflow, built as a modular monolith with extraction, retrieval, rules, pricing, and recommendation in separate Python modules (spec §5, §14, §22):
+
+1. **Extract** notes into validated Pydantic schemas, keeping explicit requirements, inferences, assumptions, and unknowns distinct. "Maintains stock" does not imply multi-warehouse or batch tracking.
+2. **Validate and clarify.** Ask only questions that can change product selection, plan eligibility, licensing, or price.
+3. **Apply rules** to each candidate, producing Pass, Conditional, or Fail.
+4. **Retrieve** evidence for surviving candidates with metadata filtering by product, plan, region, and document type.
+5. **Price** the surviving candidates from verified records.
+6. **Rank** the feasible candidates. Output a minimum viable, a recommended, and an alternative solution, with trade-offs explained in words rather than as a bare score.
+7. **Report** with sources, assumptions, and limitations, then wait for reviewer approval.
+
+## Invariants
+
+These are the spec's release gates and the rules most easily broken in implementation:
+
+- Mandatory requirements are a hard constraint, never a weighted score. A failed candidate must not rank as suitable, however cheap it is.
+- `unknown` feature availability must never be treated as supported. Availability has eight states, not a boolean: `included`, `limited`, `available_as_addon`, `not_included`, `requires_integration`, `requires_custom_development`, `unknown`, `not_applicable`.
+- A false positive (claiming a plan supports a feature it does not) is the most serious failure mode, so evaluate it explicitly.
+- Every displayed price needs a region, currency, billing period, pricing unit, and source, and stale or missing prices must be flagged.
+- Do not assume per-user pricing; licensing is product-specific. Do not mix monthly and annual prices, assume annual is cheaper, or invent discounts.
+- Every product, plan, and pricing claim carries a source URL and verification date. Each recommendation records the data version it used.
+- Consultant approval is required before output is treated as a final proposal.
+
+## Data rules
+
+- All product names, plans, features, and prices in the spec are illustrative placeholders. Never seed them as real Zoho facts, and do not state Zoho facts from model knowledge.
+- Official Zoho sources are the authority for product, plan, feature, and pricing claims (priority order in spec §18). Keep internal partner knowledge clearly separated from official facts. Third-party blogs must not override official evidence.
+- Client notes are commercially sensitive: isolate them by assessment and organization, and avoid logging transcript content.
+
+## Scope discipline
+
+- Build the single end-to-end flow in spec §23 first, using 3–5 manually verified products.
+- Live meeting transcription is the last phase (spec §16). Do not start with it.
+- Do not add LangGraph, multiple agents, microservices, or event systems unless they solve a demonstrated problem.
+- Test pricing with deterministic expected results, and evaluate extraction, retrieval, plan validation, and pricing independently (spec §17).

@@ -1,0 +1,14 @@
+Fictional sample client for testing. Not a real company.
+
+Meeting with Arvind (Finance Head), Kavya Traders, Coimbatore. 3 Nov.
+
+- Distributor of kitchen appliances, sells to around 200 retailers across Tamil Nadu and Kerala.
+- Currently on Tally plus Excel. Want to move accounts to the cloud before April.
+- Need GST invoices and e-way bills for every truck dispatch. E-invoicing is mandatory for them.
+- Two offices: Coimbatore (head office) and Kochi. Each office should see its own sales and stock.
+- They maintain stock in the Coimbatore warehouse.
+- Purchase side: staff raise requests for spares; the manager must approve anything above 50,000 rupees before a PO is sent.
+- Want suppliers to upload their invoices themselves rather than emailing PDFs.
+- Some retailers pay a yearly maintenance contract billed every quarter. Would be nice to automate that.
+- 8 people will use the system. Arvind wants a dashboard showing overdue payments.
+- Budget not discussed.

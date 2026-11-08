@@ -1,0 +1,16 @@
+question,product,expected_urls
+Automatically chase customers whose card payment failed,Zoho Billing,https://www.zoho.com/in/billing/help/settings/subscriptions/dunning-management.html|https://www.zoho.com/in/billing/help/settings/subscriptions/multiple-dunning-management.html
+Charge only for the remaining days when a customer upgrades mid-cycle,Zoho Billing,https://www.zoho.com/in/billing/help/settings/subscriptions/proration.html
+Spread subscription income across the contract period in the accounts,Zoho Billing,https://www.zoho.com/in/billing/help/settings/preferences/revenue-recognition.html|https://www.zoho.com/in/billing/help/settings/preferences/manual-revenue-recognition.html
+See monthly recurring revenue and how many customers are leaving,Zoho Billing,https://www.zoho.com/in/billing/help/reports/mrr-arr.html|https://www.zoho.com/in/billing/help/reports/churn-reports.html
+Let customers manage their own subscription online,Zoho Billing,https://www.zoho.com/in/billing/help/settings/customer-portal/customer-portal.html
+Bring in bank statements automatically and match them to entries,Zoho Books,https://www.zoho.com/in/books/help/banking/feeds.html|https://www.zoho.com/in/books/help/banking/matching-transactions.html|https://www.zoho.com/in/books/help/banking/reconciliation.html
+We are moving our accounts from Tally,Zoho Books,https://www.zoho.com/in/books/help/migration/tally-to-zoho-books.html
+Send goods to a customer before raising an invoice,Zoho Books,https://www.zoho.com/in/books/help/delivery-challan/|https://www.zoho.com/in/books/help/delivery-challan/basic-functions.html
+Invoice a client in US dollars while our accounts stay in rupees,Zoho Books,https://www.zoho.com/in/books/help/settings/currencies.html
+Work out depreciation on office equipment,Zoho Books,https://www.zoho.com/in/books/help/accountant/fixed-assets.html|https://www.zoho.com/in/books/help/accountant/depreciation-calculation.html
+Compare supplier quotes and pick the winner,Zoho Procurement,https://www.zoho.com/in/procurement/help/request-for-quotes/award-request-for-quotes/
+Suppliers upload their own invoices,Zoho Procurement,https://www.zoho.com/in/procurement/help/vendor-portal/invoices/
+Record which suppliers are registered small businesses under MSME,Zoho Procurement,https://www.zoho.com/in/procurement/help/settings/taxes-and-compliance/msme-settings/
+Each department should only see its own purchase requests,Zoho Procurement,https://www.zoho.com/in/procurement/help/settings/users-and-roles/departments/|https://www.zoho.com/in/procurement/help/settings/users-and-roles/roles/
+Send each request to the requester's reporting manager for approval,Zoho Procurement,https://www.zoho.com/in/procurement/help/settings/approvals/hierarchical-approval/

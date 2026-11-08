@@ -1,0 +1,150 @@
+product,plan,plan_order,feature,feature_category,availability,limit_value,limit_unit,region,source_url,source_type,verified_at,notes
+Zoho Books,Free,1,Users,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Free,1,Locations,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Free,1,e-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,E-Way Bills,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Purchase approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Customer portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Vendor portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Multi-currency invoicing,Sales,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Timesheet and billing,Projects,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Budgeting,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Fixed asset management,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Warehouse management,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Batch tracking,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Free,1,Custom modules,Customization,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Users,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Standard,2,Locations,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Standard,2,e-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,E-Way Bills,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Purchase approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Customer portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Vendor portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Multi-currency invoicing,Sales,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Timesheet and billing,Projects,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Budgeting,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Fixed asset management,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Warehouse management,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Batch tracking,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Standard,2,Custom modules,Customization,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Users,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Professional,3,Locations,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Professional,3,e-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,E-Way Bills,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Purchase approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Customer portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Vendor portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Multi-currency invoicing,Sales,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Timesheet and billing,Projects,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Budgeting,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Fixed asset management,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Warehouse management,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Batch tracking,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Professional,3,Custom modules,Customization,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Users,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Premium,4,Locations,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Premium,4,e-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,E-Way Bills,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Purchase approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Customer portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Vendor portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Multi-currency invoicing,Sales,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Timesheet and billing,Projects,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Budgeting,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Fixed asset management,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Warehouse management,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Batch tracking,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Premium,4,Custom modules,Customization,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Users,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Elite,5,Locations,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Elite,5,e-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,E-Way Bills,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Purchase approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Customer portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Vendor portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Multi-currency invoicing,Sales,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Timesheet and billing,Projects,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Budgeting,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Fixed asset management,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Warehouse management,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Batch tracking,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Elite,5,Custom modules,Customization,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Users,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Ultimate,6,Locations,Limits,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Books,Ultimate,6,e-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,E-Way Bills,GST compliance,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Purchase approval,Approvals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Customer portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Vendor portal,Portals,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Multi-currency invoicing,Sales,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Timesheet and billing,Projects,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Budgeting,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Fixed asset management,Accounting,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Warehouse management,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Batch tracking,Inventory,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Books,Ultimate,6,Custom modules,Customization,,,,IN,https://www.zoho.com/in/books/pricing/pricing-comparison.html,plan_comparison,,
+Zoho Billing,Standard,1,Users,Limits,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Billing,Standard,1,Locations,Limits,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Billing,Standard,1,Metered billing,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Prepaid with drawdown,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Add-ons,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Coupon management,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Prorated upgrade and downgrade,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Dunning rules,Collections,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Revenue recognition rules,Accounting,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Price lists,Sales,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,E-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Standard,1,Custom modules,Customization,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Users,Limits,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Billing,Premium,2,Locations,Limits,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Billing,Premium,2,Metered billing,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Prepaid with drawdown,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Add-ons,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Coupon management,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Prorated upgrade and downgrade,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Dunning rules,Collections,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Revenue recognition rules,Accounting,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Price lists,Sales,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,E-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Premium,2,Custom modules,Customization,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Users,Limits,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Billing,Enterprise Edition,3,Locations,Limits,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,Has a number per plan: use limited and fill limit_value and limit_unit
+Zoho Billing,Enterprise Edition,3,Metered billing,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Prepaid with drawdown,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Add-ons,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Coupon management,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Prorated upgrade and downgrade,Subscriptions,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Dunning rules,Collections,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Revenue recognition rules,Accounting,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Price lists,Sales,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,E-Invoicing,GST compliance,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Sales approval,Approvals,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Billing,Enterprise Edition,3,Custom modules,Customization,,,,IN,https://www.zoho.com/in/billing/pricing-comparison/,plan_comparison,,
+Zoho Procurement,Premium,1,Employee self service purchase request portal,Requests,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Approval workflows,Approvals,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Automated RFx management,Sourcing,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Real time budget management,Budgets,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Self-service vendor portal with collaborative chats,Suppliers,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Supplier information management and digital onboarding,Suppliers,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Invoice inbox,Payables,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,"2-way, 3-way matching",Payables,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Batch payments,Payables,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Premium,1,Custom user roles,Security,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Employee self service purchase request portal,Requests,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Approval workflows,Approvals,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Automated RFx management,Sourcing,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Real time budget management,Budgets,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Self-service vendor portal with collaborative chats,Suppliers,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Supplier information management and digital onboarding,Suppliers,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Invoice inbox,Payables,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,"2-way, 3-way matching",Payables,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Batch payments,Payables,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans
+Zoho Procurement,Enterprise,2,Custom user roles,Security,,,,IN,https://www.zoho.com/procurement/pricing/,plan_comparison,,No India pricing page: confirm this global page shows India plans

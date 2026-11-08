@@ -1,0 +1,211 @@
+# Feature names on https://www.zoho.com/in/books/pricing/pricing-comparison.html (read 2026-11-07). Names only, no availability.
+Users
+Locations
+Employees (Payroll)
+Quotes
+Manage customers
+Invoices
+Recurring invoices
+Credit Notes
+Invoice customization
+Customer portal
+Multi-lingual invoicing
+Payment reminders
+Online payments
+Generate payment links
+Record Offline Payments
+Sales orders
+E-Way Bills
+Progress invoicing
+e-Invoicing
+Remove Zoho Books branding on invoices
+Sales approval
+Retainer invoicing
+Multi-currency invoicing Associate a currency other than your base currency to customers and create transactions.
+Automatic exchange rates
+Late fee
+Custom approval workflows
+Profit Margin
+Multi-transaction number series
+Account customization
+Multi-currency transactions for each customer Manage transactions in multiple currencies for the same customer
+Expenses and Bills
+Manage vendors
+Vendor credits
+Record payments made
+Purchase orders
+Mileage tracking
+Auto forward receipts from email inbox
+Receipt and Document Autoscans
+Recurring expenses
+Recurring bills
+Apply landed costs to purchases
+Multi-currency transactions Associate a currency other than your base currency to vendors.
+Cheque printing
+Vendor portal
+Multi-currency transactions for each vendor Manage transactions in multiple currencies for the same vendor
+Add multiple bank and credit card accounts
+Import bank and credit card statements
+Auto forward bank and credit card statements
+Bank reconciliation
+Transaction rules
+Connected Banking with partner banks
+Setup bank & credit card feeds via third party provider
+Invite accountant
+Chart of accounts
+Sub-accounts
+Manual journals
+Bulk update - accounts
+Transaction locking
+Journal templates
+Base currency adjustments
+Recurring journals
+Budgeting
+Fixed asset management
+Manage items
+Stock tracking
+Set reorder points
+Price lists
+Dashboard
+Reports
+Export and print reports as spreadsheet or PDF
+Schedule reports
+Custom reports
+Cashflow forecasting report
+Report Builder Build your own report from scratch using data from any supported module and its related modules.
+Dashboard customization
+Invoice Management System
+GST Tracking
+GST Returns
+GST Filing
+GST Payments
+MCP Client Access Securely connect your preferred AI tools with Zoho Books to analyze and perform actions
+Writing assistant
+Zia insights
+CoCreate
+Anomaly detection
+Forecasting
+Speech assistant
+Keyword extraction
+Image to text
+Sentiment analysis
+Activity log
+Custom user roles and access
+Purchase approval
+Timesheet approval
+Timesheet approval - Customer
+Digital Signature This feature is supported only on Zoho Books' Windows app
+Record locking Lock your invoices and credit notes, and only allow users with relevant permission to edit or delete them.
+Validation rules
+User access control tag Control data visibility based on user roles and assigned tag values.
+Manage projects
+Project expenses and invoices
+Project tasks Create specific tasks related to your projects and log time for them.
+Timesheet and billing
+Retainer invoices for projects
+Project budgeting
+Project profitability
+Email template customization
+Custom views
+Custom fields
+Workflow rules
+Related lists
+WebTabs
+Custom modules
+Custom schedulers
+Custom buttons and links
+Custom domain
+Blueprints
+Email alerts
+In-app notifications
+Field updates
+Custom functions
+Webhooks
+Connections
+API Usage
+Incoming Webhooks
+Signals
+Widgets
+String : Text box (Single-line), Email, URL, and Phone
+Numerical : Number, Date, and Date & Time
+Decimal : Decimal, Amount, and Percent
+Lookup
+Text box (Multi-line)
+Dropdown
+Attachment
+Boolean (Check Box)
+Multi-select
+Auto-generate number
+Formula
+Unique fields
+AI fields
+Multi-select Lookup
+Options
+Visibility Condition Set criteria for the availability of options in reporting tags.
+Create folders
+Upload documents
+Attach files to transactions and contacts
+Auto forward receipts and bills
+Auto forward bank statements
+Comments
+Contextual chats Initiate chat sessions with other users in Zoho Books using Zoho Cliq’s chat bar. Discuss transactions, contacts, items, bank accounts, or projects.
+Assign and track tasks
+Warehouse management
+Barcode generation and scanning
+Composite items
+Track serial numbers
+Batch tracking
+Print shipping label
+Track shipments
+Connect online sales channels (Etsy, Amazon)
+Connect shopify stores (Up to 2 stores)
+Track bin locations
+50+ Pre-built data visualization
+Add and track KPIs for your business
+Analyze along with other data sources (with Zoho Analytics add-on) To purchase Integration add-on from Zoho Analytics separately.
+Collaboratively create reports with colleagues
+Embed reports in web sites/applications
+Records/Rows (3 Million)
+Google Workspace
+Microsoft 365
+Slack
+Zapier Zapier actions from Zoho Books are available in Premium and higher plans (via webhooks). However, incoming Zapier actions work in all plans.
+Dropbox
+Google Drive
+Evernote
+OneDrive
+Bharat Connect
+WhatsApp Credits to be purchased separately
+Twilio
+Zoho Payments
+Razorpay
+Stripe
+PayPal
+Paytm
+Verifone (formerly 2Checkout)
+HSBC Bank
+Kotak Mahindra Bank
+Standard Chartered Bank
+ICICI Bank
+State Bank of India
+Axis Bank
+Zoho Practice
+Zoho Payroll
+Zoho Inventory
+Zoho Expense
+Zoho Analytics
+Zoho CRM
+Zoho SalesIQ
+Zoho Mail
+Zoho Desk
+Zoho Cliq
+Bigin
+Zoho Billing
+Zoho Campaigns
+Zoho Commerce
+Zoho POS
+Zoho People
+Zoho Projects
+Email
+Voice
+Chat

@@ -1,0 +1,541 @@
+run_id,question_set,mode,question,rank
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Can we create e-way bills when we transport goods?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Charge wholesale customers a different rate than retail customers,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Let our customers log in to see their invoices and pay online,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,We have offices in several cities; can each one track its own transactions?,3
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Bill clients for the hours our team spends on their work,5
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,A manager must check sales documents before they go to the customer,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,How do I file my monthly GST returns?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Charge customers based on how much of the service they actually use,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Customer pays a lump sum upfront and we reduce the balance as they consume,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Give new subscribers a discount code for their first three months,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Send the bill before the service period starts,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Sell an optional extra on top of the main subscription,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Staff ask to buy something and their manager has to approve it,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Collect prices from several suppliers and pick the best offer,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Stop departments from spending more than they were allocated,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Collect documents and details from a new supplier before we use them,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Pay many supplier bills together in one go,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Record the goods when a delivery arrives at our warehouse,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Create purchase orders for suppliers,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,Subscription plans that renew automatically,5
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,how do managers approve purchase requests,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,can suppliers send invoices through a portal,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,how to file GST returns,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,hybrid,charge customers based on usage,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Can we create e-way bills when we transport goods?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Charge wholesale customers a different rate than retail customers,4
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Let our customers log in to see their invoices and pay online,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,We have offices in several cities; can each one track its own transactions?,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Bill clients for the hours our team spends on their work,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,A manager must check sales documents before they go to the customer,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,How do I file my monthly GST returns?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Charge customers based on how much of the service they actually use,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Customer pays a lump sum upfront and we reduce the balance as they consume,3
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Give new subscribers a discount code for their first three months,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Send the bill before the service period starts,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Sell an optional extra on top of the main subscription,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Stop departments from spending more than they were allocated,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Collect documents and details from a new supplier before we use them,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Pay many supplier bills together in one go,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Record the goods when a delivery arrives at our warehouse,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Create purchase orders for suppliers,4
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,Subscription plans that renew automatically,5
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,how do managers approve purchase requests,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,can suppliers send invoices through a portal,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,how to file GST returns,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,vector,charge customers based on usage,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Can we create e-way bills when we transport goods?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Charge wholesale customers a different rate than retail customers,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Let our customers log in to see their invoices and pay online,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,We have offices in several cities; can each one track its own transactions?,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Bill clients for the hours our team spends on their work,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,A manager must check sales documents before they go to the customer,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,How do I file my monthly GST returns?,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Charge customers based on how much of the service they actually use,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Customer pays a lump sum upfront and we reduce the balance as they consume,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Price that drops per unit when the customer buys a larger quantity,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Give new subscribers a discount code for their first three months,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Send the bill before the service period starts,4
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Sell an optional extra on top of the main subscription,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Collect prices from several suppliers and pick the best offer,5
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Stop departments from spending more than they were allocated,3
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Collect documents and details from a new supplier before we use them,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Pay many supplier bills together in one go,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Record the goods when a delivery arrives at our warehouse,
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Create purchase orders for suppliers,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,Subscription plans that renew automatically,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,how do managers approve purchase requests,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,can suppliers send invoices through a portal,2
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,how to file GST returns,1
+2026-11-07T16:20:37+05:30,retrieval_questions.csv,keyword,charge customers based on usage,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Automatically chase customers whose card payment failed,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Charge only for the remaining days when a customer upgrades mid-cycle,4
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Spread subscription income across the contract period in the accounts,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Let customers manage their own subscription online,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Bring in bank statements automatically and match them to entries,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,We are moving our accounts from Tally,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Send goods to a customer before raising an invoice,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Work out depreciation on office equipment,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Compare supplier quotes and pick the winner,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Suppliers upload their own invoices,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Each department should only see its own purchase requests,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,hybrid,Send each request to the requester's reporting manager for approval,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Automatically chase customers whose card payment failed,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Spread subscription income across the contract period in the accounts,3
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Let customers manage their own subscription online,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Bring in bank statements automatically and match them to entries,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,We are moving our accounts from Tally,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Send goods to a customer before raising an invoice,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Invoice a client in US dollars while our accounts stay in rupees,5
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Work out depreciation on office equipment,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Compare supplier quotes and pick the winner,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Suppliers upload their own invoices,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Each department should only see its own purchase requests,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,vector,Send each request to the requester's reporting manager for approval,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Automatically chase customers whose card payment failed,3
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Spread subscription income across the contract period in the accounts,4
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,See monthly recurring revenue and how many customers are leaving,2
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Let customers manage their own subscription online,4
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Bring in bank statements automatically and match them to entries,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,We are moving our accounts from Tally,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Send goods to a customer before raising an invoice,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Work out depreciation on office equipment,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Compare supplier quotes and pick the winner,2
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Suppliers upload their own invoices,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Each department should only see its own purchase requests,
+2026-11-07T16:20:38+05:30,coverage_questions.csv,keyword,Send each request to the requester's reporting manager for approval,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Can we create e-way bills when we transport goods?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Charge wholesale customers a different rate than retail customers,5
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Let our customers log in to see their invoices and pay online,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,We have offices in several cities; can each one track its own transactions?,3
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Bill clients for the hours our team spends on their work,4
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,A manager must check sales documents before they go to the customer,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,How do I file my monthly GST returns?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Charge customers based on how much of the service they actually use,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Customer pays a lump sum upfront and we reduce the balance as they consume,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Give new subscribers a discount code for their first three months,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Send the bill before the service period starts,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Sell an optional extra on top of the main subscription,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Stop departments from spending more than they were allocated,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Collect documents and details from a new supplier before we use them,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Pay many supplier bills together in one go,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Record the goods when a delivery arrives at our warehouse,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Create purchase orders for suppliers,3
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,Subscription plans that renew automatically,5
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,how do managers approve purchase requests,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,can suppliers send invoices through a portal,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,how to file GST returns,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,hybrid,charge customers based on usage,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Can we create e-way bills when we transport goods?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Charge wholesale customers a different rate than retail customers,4
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Let our customers log in to see their invoices and pay online,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,We have offices in several cities; can each one track its own transactions?,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Bill clients for the hours our team spends on their work,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,A manager must check sales documents before they go to the customer,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,How do I file my monthly GST returns?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Charge customers based on how much of the service they actually use,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Customer pays a lump sum upfront and we reduce the balance as they consume,3
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Give new subscribers a discount code for their first three months,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Send the bill before the service period starts,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Sell an optional extra on top of the main subscription,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Stop departments from spending more than they were allocated,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Collect documents and details from a new supplier before we use them,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Pay many supplier bills together in one go,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Record the goods when a delivery arrives at our warehouse,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Create purchase orders for suppliers,4
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,Subscription plans that renew automatically,5
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,how do managers approve purchase requests,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,can suppliers send invoices through a portal,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,how to file GST returns,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,vector,charge customers based on usage,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Can we create e-way bills when we transport goods?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Charge wholesale customers a different rate than retail customers,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Let our customers log in to see their invoices and pay online,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,We have offices in several cities; can each one track its own transactions?,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Bill clients for the hours our team spends on their work,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,A manager must check sales documents before they go to the customer,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,How do I file my monthly GST returns?,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Charge customers based on how much of the service they actually use,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Customer pays a lump sum upfront and we reduce the balance as they consume,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Price that drops per unit when the customer buys a larger quantity,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Give new subscribers a discount code for their first three months,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Send the bill before the service period starts,4
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Sell an optional extra on top of the main subscription,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Collect prices from several suppliers and pick the best offer,5
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Stop departments from spending more than they were allocated,3
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Collect documents and details from a new supplier before we use them,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Pay many supplier bills together in one go,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Record the goods when a delivery arrives at our warehouse,
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Create purchase orders for suppliers,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,Subscription plans that renew automatically,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,how do managers approve purchase requests,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,can suppliers send invoices through a portal,2
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,how to file GST returns,1
+2026-11-07T16:23:07+05:30,retrieval_questions.csv,keyword,charge customers based on usage,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Automatically chase customers whose card payment failed,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Charge only for the remaining days when a customer upgrades mid-cycle,4
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Spread subscription income across the contract period in the accounts,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Let customers manage their own subscription online,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Bring in bank statements automatically and match them to entries,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,We are moving our accounts from Tally,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Send goods to a customer before raising an invoice,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Work out depreciation on office equipment,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Compare supplier quotes and pick the winner,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Suppliers upload their own invoices,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Each department should only see its own purchase requests,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,hybrid,Send each request to the requester's reporting manager for approval,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Automatically chase customers whose card payment failed,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Spread subscription income across the contract period in the accounts,3
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Let customers manage their own subscription online,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Bring in bank statements automatically and match them to entries,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,We are moving our accounts from Tally,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Send goods to a customer before raising an invoice,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Invoice a client in US dollars while our accounts stay in rupees,5
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Work out depreciation on office equipment,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Compare supplier quotes and pick the winner,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Suppliers upload their own invoices,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Each department should only see its own purchase requests,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,vector,Send each request to the requester's reporting manager for approval,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Automatically chase customers whose card payment failed,3
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Spread subscription income across the contract period in the accounts,4
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,See monthly recurring revenue and how many customers are leaving,2
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Let customers manage their own subscription online,4
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Bring in bank statements automatically and match them to entries,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,We are moving our accounts from Tally,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Send goods to a customer before raising an invoice,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Work out depreciation on office equipment,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Compare supplier quotes and pick the winner,2
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Suppliers upload their own invoices,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Each department should only see its own purchase requests,
+2026-11-07T16:23:08+05:30,coverage_questions.csv,keyword,Send each request to the requester's reporting manager for approval,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Can we create e-way bills when we transport goods?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Charge wholesale customers a different rate than retail customers,5
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Let our customers log in to see their invoices and pay online,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,We have offices in several cities; can each one track its own transactions?,3
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Bill clients for the hours our team spends on their work,5
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,A manager must check sales documents before they go to the customer,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,How do I file my monthly GST returns?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Charge customers based on how much of the service they actually use,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Customer pays a lump sum upfront and we reduce the balance as they consume,5
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Give new subscribers a discount code for their first three months,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Send the bill before the service period starts,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Sell an optional extra on top of the main subscription,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Stop departments from spending more than they were allocated,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Collect documents and details from a new supplier before we use them,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Pay many supplier bills together in one go,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Record the goods when a delivery arrives at our warehouse,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Create purchase orders for suppliers,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,Subscription plans that renew automatically,5
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,how do managers approve purchase requests,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,can suppliers send invoices through a portal,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,how to file GST returns,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,hybrid,charge customers based on usage,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Can we create e-way bills when we transport goods?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Track stock in more than one warehouse with serial numbers,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Charge wholesale customers a different rate than retail customers,4
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Let our customers log in to see their invoices and pay online,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,We have offices in several cities; can each one track its own transactions?,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Bill clients for the hours our team spends on their work,4
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,A manager must check sales documents before they go to the customer,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,How do I file my monthly GST returns?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Charge customers based on how much of the service they actually use,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Customer pays a lump sum upfront and we reduce the balance as they consume,4
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Give new subscribers a discount code for their first three months,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Send the bill before the service period starts,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Sell an optional extra on top of the main subscription,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Stop departments from spending more than they were allocated,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Collect documents and details from a new supplier before we use them,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Pay many supplier bills together in one go,3
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Record the goods when a delivery arrives at our warehouse,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Create purchase orders for suppliers,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,Subscription plans that renew automatically,5
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,how do managers approve purchase requests,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,can suppliers send invoices through a portal,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,how to file GST returns,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,vector,charge customers based on usage,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Can we create e-way bills when we transport goods?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Charge wholesale customers a different rate than retail customers,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Let our customers log in to see their invoices and pay online,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,We have offices in several cities; can each one track its own transactions?,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Bill clients for the hours our team spends on their work,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,A manager must check sales documents before they go to the customer,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,How do I file my monthly GST returns?,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Charge customers based on how much of the service they actually use,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Customer pays a lump sum upfront and we reduce the balance as they consume,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Price that drops per unit when the customer buys a larger quantity,3
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Give new subscribers a discount code for their first three months,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Send the bill before the service period starts,4
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Sell an optional extra on top of the main subscription,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Collect prices from several suppliers and pick the best offer,5
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Stop departments from spending more than they were allocated,3
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Collect documents and details from a new supplier before we use them,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Pay many supplier bills together in one go,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Record the goods when a delivery arrives at our warehouse,
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Create purchase orders for suppliers,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,Subscription plans that renew automatically,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,how do managers approve purchase requests,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,can suppliers send invoices through a portal,2
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,how to file GST returns,1
+2026-11-07T17:17:31+05:30,retrieval_questions.csv,keyword,charge customers based on usage,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Automatically chase customers whose card payment failed,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Charge only for the remaining days when a customer upgrades mid-cycle,3
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Spread subscription income across the contract period in the accounts,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Let customers manage their own subscription online,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Bring in bank statements automatically and match them to entries,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,We are moving our accounts from Tally,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Send goods to a customer before raising an invoice,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Work out depreciation on office equipment,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Compare supplier quotes and pick the winner,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Suppliers upload their own invoices,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Each department should only see its own purchase requests,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,hybrid,Send each request to the requester's reporting manager for approval,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Automatically chase customers whose card payment failed,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Spread subscription income across the contract period in the accounts,3
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Let customers manage their own subscription online,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Bring in bank statements automatically and match them to entries,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,We are moving our accounts from Tally,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Send goods to a customer before raising an invoice,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Work out depreciation on office equipment,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Compare supplier quotes and pick the winner,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Suppliers upload their own invoices,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Each department should only see its own purchase requests,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,vector,Send each request to the requester's reporting manager for approval,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Automatically chase customers whose card payment failed,3
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Spread subscription income across the contract period in the accounts,4
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,See monthly recurring revenue and how many customers are leaving,2
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Let customers manage their own subscription online,4
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Bring in bank statements automatically and match them to entries,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,We are moving our accounts from Tally,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Send goods to a customer before raising an invoice,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Work out depreciation on office equipment,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Compare supplier quotes and pick the winner,2
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Suppliers upload their own invoices,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Each department should only see its own purchase requests,
+2026-11-07T17:17:33+05:30,coverage_questions.csv,keyword,Send each request to the requester's reporting manager for approval,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Can we create e-way bills when we transport goods?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Charge wholesale customers a different rate than retail customers,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Let our customers log in to see their invoices and pay online,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,We have offices in several cities; can each one track its own transactions?,3
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Bill clients for the hours our team spends on their work,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,A manager must check sales documents before they go to the customer,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,How do I file my monthly GST returns?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Charge customers based on how much of the service they actually use,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Customer pays a lump sum upfront and we reduce the balance as they consume,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Give new subscribers a discount code for their first three months,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Send the bill before the service period starts,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Sell an optional extra on top of the main subscription,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Stop departments from spending more than they were allocated,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Collect documents and details from a new supplier before we use them,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Pay many supplier bills together in one go,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Record the goods when a delivery arrives at our warehouse,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Create purchase orders for suppliers,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,Subscription plans that renew automatically,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,how do managers approve purchase requests,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,can suppliers send invoices through a portal,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,how to file GST returns,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,hybrid,charge customers based on usage,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Can we create e-way bills when we transport goods?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Track stock in more than one warehouse with serial numbers,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Charge wholesale customers a different rate than retail customers,4
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Let our customers log in to see their invoices and pay online,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,We have offices in several cities; can each one track its own transactions?,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Bill clients for the hours our team spends on their work,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,A manager must check sales documents before they go to the customer,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,How do I file my monthly GST returns?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Charge customers based on how much of the service they actually use,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Customer pays a lump sum upfront and we reduce the balance as they consume,4
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Price that drops per unit when the customer buys a larger quantity,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Give new subscribers a discount code for their first three months,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Send the bill before the service period starts,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Sell an optional extra on top of the main subscription,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Collect prices from several suppliers and pick the best offer,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Stop departments from spending more than they were allocated,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Collect documents and details from a new supplier before we use them,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Pay many supplier bills together in one go,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Record the goods when a delivery arrives at our warehouse,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Create purchase orders for suppliers,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,Subscription plans that renew automatically,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,how do managers approve purchase requests,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,can suppliers send invoices through a portal,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,how to file GST returns,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,vector,charge customers based on usage,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,How do I send the same invoice to a customer automatically every month?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Can we create e-way bills when we transport goods?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Do we have to register on the IRP portal before raising e-invoices?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Track stock in more than one warehouse with serial numbers,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Charge wholesale customers a different rate than retail customers,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Let our customers log in to see their invoices and pay online,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,We have offices in several cities; can each one track its own transactions?,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Bill clients for the hours our team spends on their work,3
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,A manager must check sales documents before they go to the customer,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,How do I file my monthly GST returns?,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Charge customers based on how much of the service they actually use,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Customer pays a lump sum upfront and we reduce the balance as they consume,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Price that drops per unit when the customer buys a larger quantity,3
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Give new subscribers a discount code for their first three months,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Send the bill before the service period starts,4
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Sell an optional extra on top of the main subscription,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Staff ask to buy something and their manager has to approve it,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Collect prices from several suppliers and pick the best offer,5
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Check that the supplier's bill matches what we ordered and received,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Stop departments from spending more than they were allocated,3
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Collect documents and details from a new supplier before we use them,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Suppliers upload their own invoices instead of emailing them,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Pay many supplier bills together in one go,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Record the goods when a delivery arrives at our warehouse,
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Create purchase orders for suppliers,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,Subscription plans that renew automatically,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,how do managers approve purchase requests,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,can suppliers send invoices through a portal,2
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,how to file GST returns,1
+2026-11-07T17:18:50+05:30,retrieval_questions.csv,keyword,charge customers based on usage,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Automatically chase customers whose card payment failed,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Charge only for the remaining days when a customer upgrades mid-cycle,3
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Spread subscription income across the contract period in the accounts,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Let customers manage their own subscription online,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Bring in bank statements automatically and match them to entries,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,We are moving our accounts from Tally,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Send goods to a customer before raising an invoice,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Work out depreciation on office equipment,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Compare supplier quotes and pick the winner,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Suppliers upload their own invoices,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Each department should only see its own purchase requests,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,hybrid,Send each request to the requester's reporting manager for approval,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Automatically chase customers whose card payment failed,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Spread subscription income across the contract period in the accounts,3
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,See monthly recurring revenue and how many customers are leaving,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Let customers manage their own subscription online,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Bring in bank statements automatically and match them to entries,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,We are moving our accounts from Tally,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Send goods to a customer before raising an invoice,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Work out depreciation on office equipment,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Compare supplier quotes and pick the winner,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Suppliers upload their own invoices,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Each department should only see its own purchase requests,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,vector,Send each request to the requester's reporting manager for approval,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Automatically chase customers whose card payment failed,3
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Charge only for the remaining days when a customer upgrades mid-cycle,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Spread subscription income across the contract period in the accounts,4
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,See monthly recurring revenue and how many customers are leaving,2
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Let customers manage their own subscription online,4
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Bring in bank statements automatically and match them to entries,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,We are moving our accounts from Tally,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Send goods to a customer before raising an invoice,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Invoice a client in US dollars while our accounts stay in rupees,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Work out depreciation on office equipment,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Compare supplier quotes and pick the winner,2
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Suppliers upload their own invoices,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Record which suppliers are registered small businesses under MSME,1
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Each department should only see its own purchase requests,
+2026-11-07T17:18:52+05:30,coverage_questions.csv,keyword,Send each request to the requester's reporting manager for approval,

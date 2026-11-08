@@ -1,0 +1,232 @@
+# Feature names on https://www.zoho.com/in/billing/pricing-comparison/ (read 2026-11-07). Names only, no availability.
+Annual billed amount limits
+Monthly overage threshold
+Users
+Locations
+Account overview
+Contact persons
+Additional address
+Credit limit
+Customer hierarchies
+Quotes
+Auto quote conversion
+Invoices
+Invoice templates
+E-Invoicing
+Retainer invoice
+Back-dated invoicing
+Progress invoicing
+Payment terms
+Invoice QR code
+Digital sign
+GST compliance
+Sales receipt
+Price lists
+Automatic exchange rates
+Multi-lingual support
+Multi-currency invoicing
+Advanced multi-currency
+Transactional number series
+Late fees
+Recurring billing
+Checkout day billing
+Calendar billing
+Consolidated billing
+Unbilled charges
+Metered billing
+Automated usage billing
+Prepaid with drawdown
+Advance billing
+Subscription quotes
+Pricing models
+Product catalogue
+Add-ons
+Add-on association
+Omnichannel subscriptions
+Pricing widgets
+Trial management
+Prorated upgrade and downgrade
+Pause and resume subscriptions
+Cancellation
+Subscription reactivation
+In-term reactivation
+Postpone renewals
+Postpone with charges
+Manual renewals
+Renewal pricing control
+Scheduled reactivation
+Automated plan price changes
+Pause period credits
+End of term updates
+End of term cancellations
+Scheduled pause & resume
+Scheduled updates
+Scheduled subscription cancellation
+Offline payment reminders
+Dunning rules
+Online payment retries
+Manual payment dunning
+Pause, resume and stop dunning
+Credit notes
+Automatic refunds
+Manual discounts
+Coupon management
+Advanced coupon management
+Project billing
+Project tasks
+Timesheet entries
+Add budget for projects
+Project profitability
+Projects and Timesheet reports
+User approval for timesheets
+Customer approval for timesheets
+Expense billing
+Mileage tracking
+Recurring expense
+Auto scan expense receipts
+One click secure invoice payment
+Payment links
+Partial/Excess payment
+Bulk payment
+Multiple payment method per customer
+Card payments
+UPI payments
+ACH payments
+Direct debit bank payments
+Paypal checkout
+Record offline payments
+Templates
+Direct checkout
+IFrame embed
+Offline checkout
+API checkout
+Request payment method
+Abandoned cart tracking
+Quantity management
+Revenue recognition rules
+Revenue recognition reports
+Automated revenue recognition
+Manual revenue recognition
+WhatsApp notifications
+In-built email notifications
+Email insights
+Content customization
+SMS notifications
+Payments and transactions
+Feedback collection
+Portal rebranding
+Custom module additions
+Subscription plan management
+Portal webtabs
+Portal SSO
+Federated login
+E-way bills
+Delivery Challans
+Delivery notes
+Packing slips
+Activity log
+Custom roles and access
+Record locking
+Sales approval
+Custom approval
+Sales reports
+Receivables and revenue reports
+Payments reports
+Acquisition and retention reports
+Expenses reports
+Tax reports
+Report exports
+Report scheduling
+Custom reports
+SaaS metrics
+Business overview reports
+Cohort charts
+Customizable dashboards
+Create folders
+Upload documents
+Attach files to transactions and contacts
+Auto forward receipts
+Custom domain
+Custom buttons
+Custom links
+Web tabs
+Related lists
+Widgets
+Custom views
+String
+Numerical
+Decimal
+Boolean
+Long text
+Multi-select
+Options
+Filter
+User access control tag
+Plugins
+Workflows
+API limit
+Webhooks
+Incoming webhooks
+Email alerts
+Custom functions
+Custom schedulers
+Custom modules
+Webforms for custom modules
+Signals
+Field updates
+In app notifications
+Zoho Books
+Zoho CRM
+Zoho SalesIQ
+Zoho Desk
+Zoho Analytics
+Zoho Expense
+Zoho Mail
+Zoho Notebook
+Zoho Cliq
+Zoho Payments
+Zoho WorkDrive
+Zoho Connect
+Zoho Projects
+Xero
+Stripe
+PayPal
+Razor Pay
+Paytm
+Verifone (2Checkout)
+Paystack
+PayU
+Cashfree
+Easebuzz
+Seerbit
+Twilio
+WhatsApp Business
+Slack
+Telegram
+Dropbox
+Google Drive
+Box
+Evernote
+OneDrive
+Skyvia
+WordPress
+Shopify
+Google Workspace
+Microsoft 365
+Zapier
+Bitly
+WHMCS
+Zendesk
+Klaviyo
+Brevo
+Chat assistant integration (MCP)
+Writing assistant
+Zia insights
+CoCreate
+Anomaly detection
+Forecasting
+Speech assistant
+Keyword extraction
+Image to text
+Sentiment analysis
+Ask Zia
