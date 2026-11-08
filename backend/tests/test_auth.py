@@ -87,6 +87,35 @@ def test_repeated_failures_lock_the_account(engine, user):
     assert locked.status_code == 429 and "Too many failed attempts" in locked.json()["detail"]
 
 
+def test_behind_the_tunnel_one_visitor_cannot_lock_out_another(engine, user):
+    auth.create_user(engine, "kumar", "Kumar S", PASSWORD)
+    # As cloudflared does: every request reaches the app from this machine.
+    app = TestClient(
+        create_app(lambda notes, user_id=None: fake_assessment(), checks=lambda: {"database": True}, engine=engine,
+                   limiter=auth.LoginLimiter(max_failures=3, lockout_seconds=900), trust_cloudflare=True),
+        client=("127.0.0.1", 50000),
+    )
+    attacker = {**HEADERS, "CF-Connecting-IP": "203.0.113.9"}
+    for name in ("priya", "kumar", "someone"):  # 3 failures from one address
+        app.post("/api/login", json={"username": name, "password": "wrong password!"}, headers=attacker)
+    assert app.post("/api/login", json={"username": "x", "password": "y"}, headers=attacker).status_code == 429
+    colleague = {**HEADERS, "CF-Connecting-IP": "198.51.100.7"}
+    assert app.post("/api/login", json={"username": "kumar", "password": PASSWORD}, headers=colleague).status_code == 200
+
+
+def test_cloudflare_header_is_ignored_unless_trusted_and_local():
+    from starlette.requests import Request
+
+    from app.web.main import client_address
+
+    def request(host):
+        return Request({"type": "http", "client": (host, 1234), "headers": [(b"cf-connecting-ip", b"203.0.113.9")]})
+
+    assert client_address(request("127.0.0.1"), trust_cloudflare=True) == "203.0.113.9"
+    assert client_address(request("127.0.0.1"), trust_cloudflare=False) == "127.0.0.1"
+    assert client_address(request("192.0.2.50"), trust_cloudflare=True) == "192.0.2.50"  # remote callers cannot fake it
+
+
 def test_lockout_ends_after_the_waiting_time():
     now = [0.0]
     limiter = auth.LoginLimiter(max_failures=2, lockout_seconds=60, clock=lambda: now[0])

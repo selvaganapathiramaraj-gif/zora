@@ -54,6 +54,7 @@ When changing `chunking.py`, inspect real chunks, not just tests: Zoho's page ma
 
 ```sh
 .venv/bin/uvicorn app.web.main:app --host 127.0.0.1 --port 8000   # the app, at http://127.0.0.1:8000/app/
+sh scripts/share.sh                                                # share from this Mac via a Cloudflare quick tunnel (prints a https://…trycloudflare.com address)
 .venv/bin/python -m app.auth.users add USERNAME "Display Name"     # create a sign-in account (asks for the password)
 .venv/bin/python -m app.auth.users list | password USERNAME | disable USERNAME | enable USERNAME
 ```
@@ -74,6 +75,8 @@ npm run build    # writes frontend/dist, which FastAPI serves at http://127.0.0.
 It calls `/api/drafts` (POST notes, returns the assessment as JSON from `app/agent/serialize.py`), `/api/stats` and `/api/health`. `src/types.ts` mirrors `serialize.py`; change both together. It must render model and note text only as React text (no `dangerouslySetInnerHTML`), link only `http(s)` URLs via `safeUrl`, and keep notes in component state only (never browser storage); `Report.test.tsx` and `DraftPage.test.tsx` check these. The progress steps are estimated from elapsed time, because the server does not report progress yet (that needs the background-job worker from the minimal release).
 
 `app/web/main.py` is now JSON only; `/` redirects to `/app/` (the old server-rendered page was removed on 2026-11-08 and is in git history). Sign-in (`app/auth/`, migration 0004): accounts are created only with `app.auth.users`; passwords are argon2 hashes; the session cookie (`zora_session`, HttpOnly, SameSite=Strict, 12 hours, `COOKIE_SECURE=true` once on HTTPS) holds a random token whose SHA-256 hash is the only thing stored. Every POST must send `X-ZORA-Request: 1` (the app grants no CORS, so other sites cannot add it); repeated failed sign-ins lock the username and the client address for 15 minutes. `/api/drafts`, `/api/stats` and `/api/me` need sign-in; `/api/health` does not and returns booleans only. Each `agent_runs` row records the user who ran it. One draft runs at a time (the model needs most of the 8 GB). Tests inject a fake assessment through `create_app(assess)` and sign in a test user; `tests/test_auth.py` covers the sign-in rules.
+
+Hosting for now is this Mac plus a Cloudflare quick tunnel (no cloud account or card available, 2026-11-08). `scripts/share.sh` runs uvicorn with `COOKIE_SECURE=true` and `TRUST_CLOUDFLARE_HEADER=true` (the lockout then uses `CF-Connecting-IP`, trusted only for requests from this machine), keeps the Mac awake with `caffeinate`, and starts `cloudflared`. The address changes every run, and the app is only up while the Mac is on. Anonymised notes only: production gates (backups, monitoring, staging) are not in place.
 
 The theme colours are tokens in `frontend/src/index.css` (`--color-zoho-*`), inspired by the Zoho logo colours as approximations. Use the colours only: never Zoho's logo, and keep the "Not an official Zoho product" note.
 

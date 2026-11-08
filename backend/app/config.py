@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     login_max_failures: int = 5
     login_lockout_minutes: int = 15
+    # Behind a Cloudflare Tunnel every request arrives from cloudflared on this
+    # machine, so the visitor's address is read from CF-Connecting-IP instead.
+    # Only trusted when the request really comes from this machine.
+    trust_cloudflare_header: bool = False
 
 
 settings = Settings()

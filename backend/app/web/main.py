@@ -81,6 +81,19 @@ def real_checks(engine: Engine = ENGINE) -> dict:
     return result
 
 
+LOCAL_ADDRESSES = {"127.0.0.1", "::1"}
+
+
+def client_address(request: Request, trust_cloudflare: bool) -> str:
+    """The visitor's address, for sign-in lockout. Never trusts the header from a remote caller."""
+    direct = request.client.host if request.client else "unknown"
+    if trust_cloudflare and direct in LOCAL_ADDRESSES:
+        forwarded = request.headers.get("CF-Connecting-IP", "").strip()
+        if forwarded:
+            return forwarded
+    return direct
+
+
 class DraftRequest(BaseModel):
     notes: str
 
@@ -96,7 +109,9 @@ def create_app(
     engine: Engine = ENGINE,
     frontend_dist: Path = FRONTEND_DIST,
     limiter: auth.LoginLimiter | None = None,
+    trust_cloudflare: bool | None = None,
 ) -> FastAPI:
+    trust_cloudflare = settings.trust_cloudflare_header if trust_cloudflare is None else trust_cloudflare
     app = FastAPI(title="ZORA", docs_url=None, redoc_url=None, openapi_url=None)
     busy = threading.Lock()
     limiter = limiter or auth.LoginLimiter(settings.login_max_failures, settings.login_lockout_minutes * 60)
@@ -125,7 +140,7 @@ def create_app(
 
     @app.post("/api/login")
     def login(body: LoginRequest, request: Request, response: Response):
-        client = request.client.host if request.client else "unknown"
+        client = client_address(request, trust_cloudflare)
         keys = (f"user:{body.username.strip().lower()}", f"ip:{client}")
         if limiter.locked(*keys):
             return JSONResponse(
