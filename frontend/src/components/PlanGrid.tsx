@@ -5,9 +5,9 @@ import type { Check, Outcome, ProductResult, Requirement } from '../types'
 import { ExternalLink, OutcomeBadge, Tag } from './ui'
 
 const CELL: Record<Outcome, { symbol: string; style: string }> = {
-  pass: { symbol: '✓', style: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' },
-  conditional: { symbol: '!', style: 'bg-amber-50 text-amber-700 hover:bg-amber-100' },
-  fail: { symbol: '✕', style: 'bg-rose-50 text-rose-700 hover:bg-rose-100' },
+  pass: { symbol: '✓', style: 'bg-zoho-green/10 text-zoho-green hover:bg-zoho-green/20' },
+  conditional: { symbol: '!', style: 'bg-zoho-yellow/20 text-amber-800 hover:bg-zoho-yellow/35' },
+  fail: { symbol: '✕', style: 'bg-zoho-red/10 text-zoho-red hover:bg-zoho-red/20' },
 }
 
 interface Row {
@@ -63,9 +63,9 @@ export function PlanGrid({ product, requirements }: { product: ProductResult; re
                   <th
                     key={plan.plan}
                     scope="col"
-                    className={`border-b border-slate-200 p-2 text-center align-bottom font-medium ${suggested ? 'bg-blue-50' : ''}`}
+                    className={`border-b border-slate-200 p-2 text-center align-bottom font-medium ${suggested ? 'bg-zoho-blue/10' : ''}`}
                   >
-                    {suggested && <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-blue-700">Suggested</div>}
+                    {suggested && <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-zoho-blue">Suggested</div>}
                     <div className="whitespace-nowrap text-slate-900">{plan.plan}</div>
                     <div className="mt-1">
                       <OutcomeBadge outcome={plan.outcome} />
@@ -97,14 +97,14 @@ export function PlanGrid({ product, requirements }: { product: ProductResult; re
                     return (
                       <td
                         key={plan.plan}
-                        className={`border-b border-slate-100 p-1 text-center ${plan.plan === product.recommended ? 'bg-blue-50/50' : ''}`}
+                        className={`border-b border-slate-100 p-1 text-center ${plan.plan === product.recommended ? 'bg-zoho-blue/5' : ''}`}
                       >
                         <button
                           type="button"
                           aria-label={label}
                           aria-pressed={isSelected}
                           onClick={() => setSelected(isSelected ? null : { plan: plan.plan, row })}
-                          className={`h-8 w-full min-w-10 rounded font-semibold ${cell.style} ${isSelected ? 'ring-2 ring-blue-500' : ''}`}
+                          className={`h-8 w-full min-w-10 rounded font-semibold ${cell.style} ${isSelected ? 'ring-2 ring-zoho-blue' : ''}`}
                         >
                           {check.unverified ? '?' : cell.symbol}
                         </button>

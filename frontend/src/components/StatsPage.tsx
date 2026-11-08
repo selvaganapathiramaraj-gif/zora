@@ -25,7 +25,7 @@ export function StatsPage() {
       .catch((exc) => setError(exc instanceof ApiError ? exc.message : 'Could not load the stats.'))
   }, [])
 
-  if (error) return <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">{error}</div>
+  if (error) return <div className="rounded-lg border border-zoho-red/30 bg-zoho-red/10 p-4 text-sm text-red-900">{error}</div>
   if (!stats) return <p className="text-sm text-slate-600">Loading…</p>
 
   return (

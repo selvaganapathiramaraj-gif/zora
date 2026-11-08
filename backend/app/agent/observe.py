@@ -63,11 +63,17 @@ def _save(engine: Engine, record: AgentRun) -> None:
 
 
 def run_and_record(
-    engine: Engine, llm: LLM, embedder: Embedder, notes: str, run: Callable = pipeline.run
+    engine: Engine,
+    llm: LLM,
+    embedder: Embedder,
+    notes: str,
+    run: Callable = pipeline.run,
+    user_id: str | None = None,
 ) -> Assessment:
     """Run the agent, record the outcome, and return the assessment or re-raise the error."""
     started = time.perf_counter()
     base = {
+        "user_id": user_id,
         "notes_fingerprint": pipeline.fingerprint(notes),
         "notes_chars": len(notes),
         "llm_model": llm.model,

@@ -128,6 +128,11 @@ export interface Stats {
   recent: StatsRun[]
 }
 
+export interface User {
+  username: string
+  display_name: string
+}
+
 export interface Health {
   status: 'ok' | 'degraded'
   database: boolean

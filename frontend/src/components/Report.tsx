@@ -4,8 +4,8 @@ import { PlanGrid } from './PlanGrid'
 import { Card, ExternalLink, OutcomeBadge, Tag } from './ui'
 
 const SEVERITY_STYLE: Record<Severity, string> = {
-  high: 'border-rose-200 bg-rose-50 text-rose-900',
-  medium: 'border-amber-200 bg-amber-50 text-amber-900',
+  high: 'border-zoho-red/30 bg-zoho-red/10 text-red-900',
+  medium: 'border-zoho-yellow/50 bg-zoho-yellow/15 text-amber-950',
   info: 'border-slate-200 bg-slate-50 text-slate-700',
 }
 const SEVERITY_ORDER: Record<Severity, number> = { high: 0, medium: 1, info: 2 }
@@ -57,7 +57,7 @@ function Recommendations({ assessment }: { assessment: Assessment }) {
         </div>
       )}
       {caution && (
-        <p className="mt-3 rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-900">
+        <p className="mt-3 rounded-md border border-zoho-red/30 bg-zoho-red/10 px-3 py-2 text-sm text-red-900">
           <strong>Caution:</strong> the notes mention a number of users or locations that the plan check did not use.
           A higher plan may be needed. See Warnings.
         </p>
@@ -96,7 +96,7 @@ function Requirements({ requirements, notices }: { requirements: Requirement[]; 
                   </td>
                   <td className="p-2">
                     <Tag tone={r.kind === 'explicit' ? 'blue' : r.kind === 'assumption' ? 'amber' : 'slate'}>{KIND_LABEL[r.kind]}</Tag>
-                    {r.quote_found && <div className="mt-1 text-xs text-emerald-700">quote checked</div>}
+                    {r.quote_found && <div className="mt-1 text-xs text-zoho-green">quote checked</div>}
                   </td>
                   <td className="p-2">{r.mandatory ? 'Yes' : 'No'}</td>
                   <td className="p-2 whitespace-nowrap">{r.quantity !== null ? `${r.quantity} ${r.quantity_unit ?? ''}` : ''}</td>
@@ -199,7 +199,7 @@ function DataUsed({ assessment }: { assessment: Assessment }) {
 export function Report({ assessment }: { assessment: Assessment }) {
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div className="rounded-lg border border-zoho-yellow/60 bg-zoho-yellow/15 px-4 py-3 text-sm text-amber-950">
         <strong>Draft for consultant review.</strong> Not a final proposal until a consultant approves it. Plan
         eligibility comes only from verified plan facts; help pages are supporting evidence.
       </div>

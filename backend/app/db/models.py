@@ -274,6 +274,8 @@ class AgentRun(Base):
     failed_step: Mapped[str | None] = mapped_column(Text)
     # Exception class name only; messages can quote model output.
     error_kind: Mapped[str | None] = mapped_column(Text)
+    # Who ran it. Kept when the user is later removed, so history stays complete.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     notes_fingerprint: Mapped[str] = mapped_column(Text, nullable=False)
     notes_chars: Mapped[int] = mapped_column(Integer, nullable=False)
     duration_seconds: Mapped[Decimal] = mapped_column(Numeric, nullable=False)
@@ -288,3 +290,31 @@ class AgentRun(Base):
     notices: Mapped[dict] = mapped_column(JSONB, nullable=False, server_default=text("'{}'::jsonb"))
     # Per product: recommended plan and outcome. Plan names are catalogue data, not client data.
     results: Mapped[list] = mapped_column(JSONB, nullable=False, server_default=text("'[]'::jsonb"))
+
+
+class User(Base):
+    """A consultant who can sign in. Accounts are created from the command line only."""
+
+    __tablename__ = "users"
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    username: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    display_name: Mapped[str] = mapped_column(Text, nullable=False)
+    # argon2 hash; the password itself is never stored.
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    created_at: Mapped[datetime] = _created_at()
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class UserSession(Base):
+    """A signed-in browser. Only a hash of the cookie token is stored."""
+
+    __tablename__ = "user_sessions"
+    __table_args__ = (Index("ix_user_sessions_expires_at", "expires_at"),)
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    token_hash: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    created_at: Mapped[datetime] = _created_at()
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

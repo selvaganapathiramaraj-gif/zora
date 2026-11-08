@@ -17,16 +17,16 @@ const STEPS = [
 function Progress({ seconds }: { seconds: number }) {
   const current = STEPS.findIndex((s) => seconds < s.until)
   return (
-    <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900" role="status" aria-live="polite">
+    <div className="rounded-lg border border-zoho-blue/30 bg-zoho-blue/5 p-4 text-sm text-slate-800" role="status" aria-live="polite">
       <div className="font-medium">Creating the draft… {seconds}s</div>
       <ol className="mt-2 space-y-1">
         {STEPS.map((step, i) => (
-          <li key={step.label} className={i === current ? 'font-medium' : i < current ? 'text-blue-700/70' : 'text-blue-700/50'}>
+          <li key={step.label} className={i === current ? 'font-medium text-zoho-blue' : i < current ? 'text-zoho-green' : 'text-slate-400'}>
             {i < current ? '✓' : i === current ? '…' : '○'} {step.label}
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs text-blue-800/80">Usually about a minute. Steps are estimated from the time taken.</p>
+      <p className="mt-2 text-xs text-slate-500">Usually about a minute. Steps are estimated from the time taken.</p>
     </div>
   )
 }
@@ -77,11 +77,11 @@ export function DraftPage() {
           onChange={(e) => setNotes(e.target.value)}
           disabled={running}
           rows={12}
-          className="mt-3 w-full rounded-md border border-slate-300 p-3 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 disabled:bg-slate-50"
+          className="mt-3 w-full rounded-md border border-slate-300 p-3 text-sm focus:border-zoho-blue focus:outline-none focus:ring-2 focus:ring-zoho-blue/20 disabled:bg-slate-50"
           placeholder="Paste the client notes here…"
         />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-          <span className={`text-xs ${tooLong ? 'font-medium text-rose-700' : 'text-slate-500'}`}>
+          <span className={`text-xs ${tooLong ? 'font-medium text-zoho-red' : 'text-slate-500'}`}>
             {notes.length.toLocaleString()} / {MAX_NOTES_CHARS.toLocaleString()} characters
           </span>
           <div className="flex gap-2">
@@ -101,7 +101,7 @@ export function DraftPage() {
             <button
               type="submit"
               disabled={running || !notes.trim() || tooLong}
-              className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="rounded-md bg-zoho-blue px-4 py-2 text-sm font-medium text-white hover:bg-zoho-blue-dark disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               {running ? 'Working…' : 'Create draft'}
             </button>
@@ -111,7 +111,7 @@ export function DraftPage() {
 
       {running && <Progress seconds={seconds} />}
       {error && (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">
+        <div className="rounded-lg border border-zoho-red/30 bg-zoho-red/10 px-4 py-3 text-sm text-red-900" role="alert">
           {error}
         </div>
       )}

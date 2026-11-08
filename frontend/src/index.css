@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/*
+ * Theme colours inspired by the Zoho logo. These are common approximations,
+ * not official brand values: adjust them here and the whole app follows.
+ * The app uses the colours only; it does not use Zoho's logo or name as its own.
+ */
+@theme {
+  --color-zoho-red: #e42527;
+  --color-zoho-green: #089949;
+  --color-zoho-blue: #226db4;
+  --color-zoho-yellow: #f9b21d;
+  --color-zoho-blue-dark: #1a5490;
+}
+
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
 }

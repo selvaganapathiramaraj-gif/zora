@@ -2,7 +2,6 @@ import json
 from datetime import date
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
 
@@ -11,7 +10,6 @@ from app.agent.extract import ExtractionError
 from app.db.models import EMBEDDING_DIMENSION, AgentRun, Base, Feature, Plan, PlanFeature, Product, Source
 from app.retrieval import search as search_module
 from app.web import stats
-from app.web.main import create_app
 
 SECRET = "Kalyani Fabrics"
 NOTES = f"{SECRET}: managers must approve every sales order. We have 12 users."
@@ -151,25 +149,16 @@ def test_stats_summarise_runs_without_client_text(engine, facts):
         observe.run_and_record(engine, FakeLLM(ExtractionError("down")), FlatEmbedder(), NOTES)
 
     data = stats.collect(engine)
-    page = stats.render(data)
+    summary = stats.to_json(data)
 
     assert data["count"] == 2 and data["failed"] == 1 and data["failed_steps"] == {"extract": 1}
     assert data["unmapped_share"] == pytest.approx(1 / 3)
-    assert data["recommendations"] == {"Zoho Books: Test Plan 1": 1}
-    assert "Quote not found in notes" in page and "Failed at extract" in page
-    assert SECRET not in page
+    assert summary["recommendations"] == [{"label": "Zoho Books: Test Plan 1", "count": 1}]
+    assert {"code": "quote_not_found", "label": "Quote not found in notes (stated → inferred)", "count": 1} in summary["notices"]
+    assert [r["status"] for r in summary["recent"]] == ["failed", "succeeded"]
+    assert SECRET not in json.dumps(summary)
 
 
-def test_stats_page_with_no_runs(engine):
-    page = stats.render(stats.collect(engine))
-    assert "No drafts yet." in page and "None yet." in page
-
-
-def test_stats_and_health_routes(engine):
-    healthy = TestClient(create_app(lambda notes: "", checks=lambda: {"database": True, "ollama": True}, engine=engine))
-    assert healthy.get("/stats").status_code == 200 and "How the agent is doing" in healthy.get("/stats").text
-    assert healthy.get("/health").json() == {"status": "ok", "database": True, "ollama": True}
-
-    broken = TestClient(create_app(lambda notes: "", checks=lambda: {"database": True, "ollama": False}, engine=engine))
-    response = broken.get("/health")
-    assert response.status_code == 503 and response.json()["status"] == "degraded"
+def test_stats_with_no_runs(engine):
+    summary = stats.to_json(stats.collect(engine))
+    assert summary["count"] == 0 and summary["recent"] == [] and summary["notices"] == []

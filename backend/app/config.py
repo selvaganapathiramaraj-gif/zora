@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     # Older data is flagged in every draft that uses it.
     plan_facts_max_age_days: int = 90
     help_pages_max_age_days: int = 30
+    # Sign-in. Set COOKIE_SECURE=true once the app is served over HTTPS.
+    session_hours: int = 12
+    cookie_secure: bool = False
+    login_max_failures: int = 5
+    login_lockout_minutes: int = 15
 
 
 settings = Settings()

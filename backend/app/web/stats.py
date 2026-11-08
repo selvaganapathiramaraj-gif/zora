@@ -1,6 +1,5 @@
-"""The /stats page: how the agent is doing, from agent_runs only (no client content)."""
+"""Stats for the React app: how the agent is doing, from agent_runs only (no client content)."""
 
-import html
 import statistics
 from collections import Counter
 
@@ -95,67 +94,3 @@ def to_json(data: dict, recent: int = 20) -> dict:
             for r in data["runs"][:recent]
         ],
     }
-
-
-def _pct(value) -> str:
-    return "–" if value is None else f"{value:.0%}"
-
-
-def render(data: dict, recent: int = 20) -> str:
-    e = html.escape
-    tiles = [
-        ("Drafts", str(data["count"])),
-        ("Failed", f"{data['failed']}" + (f" ({', '.join(f'{k}: {v}' for k, v in data['failed_steps'].items())})"
-                                          if data["failed"] else "")),
-        ("Median time", "–" if data["median_seconds"] is None else f"{data['median_seconds']} s"),
-        ("Median reading time", "–" if data["median_extract"] is None else f"{data['median_extract']} s"),
-        ("Requirements read", str(data["requirements"])),
-        ("Matched no feature", _pct(data["unmapped_share"])),
-        ("No good evidence", _pct(data["weak_evidence_share"])),
-    ]
-    out = ['<p class="note">From the last %d drafts. No client notes or requirement wording are stored.</p>'
-           % data["count"]]
-    out.append('<div class="tiles">' + "".join(
-        f'<div class="tile"><div class="label">{e(k)}</div><div class="value">{e(v)}</div></div>' for k, v in tiles
-    ) + "</div>")
-
-    out.append("<h2>Guardrails and warnings</h2>")
-    if data["notices"]:
-        out.append("<table><tr><th>Warning</th><th>Times</th></tr>" + "".join(
-            f"<tr><td>{e(NOTICE_LABELS.get(code, code))}</td><td>{n}</td></tr>"
-            for code, n in data["notices"].most_common()
-        ) + "</table>")
-    else:
-        out.append("<p>None yet.</p>")
-
-    out.append("<h2>Recommendations</h2>")
-    if data["recommendations"]:
-        out.append("<table><tr><th>Product and plan</th><th>Times</th></tr>" + "".join(
-            f"<tr><td>{e(k)}</td><td>{n}</td></tr>" for k, n in data["recommendations"].most_common()
-        ) + "</table>")
-    else:
-        out.append("<p>None yet.</p>")
-
-    out.append("<h2>Recent drafts</h2>")
-    if not data["runs"]:
-        out.append("<p>No drafts yet.</p>")
-    else:
-        rows = []
-        for r in data["runs"][:recent]:
-            c = r.counts
-            status = "OK" if r.status == "succeeded" else f"Failed at {r.failed_step} ({r.error_kind})"
-            plans = "; ".join(f"{i['product']}: {i['recommended'] or 'none'}" for i in r.results) or "–"
-            reqs = f"{c.get('requirements', '–')} ({c.get('unmapped', 0)} unmatched)" if c else "–"
-            weak = str(c.get("evidence_weak", "–")) if c else "–"
-            notice_count = sum(r.notices.values()) if r.notices else 0
-            rows.append(
-                f"<tr><td>{r.created_at:%Y-%m-%d %H:%M}</td><td>{e(status)}</td><td>{float(r.duration_seconds):.0f} s</td>"
-                f"<td>{e(reqs)}</td><td>{e(weak)}</td><td>{notice_count}</td><td>{e(plans)}</td>"
-                f"<td><code>{e(r.notes_fingerprint)}</code></td></tr>"
-            )
-        out.append(
-            "<table><tr><th>When (UTC)</th><th>Result</th><th>Time</th><th>Requirements</th>"
-            "<th>No good evidence</th><th>Warnings</th><th>Suggested plans</th><th>Fingerprint</th></tr>"
-            + "".join(rows) + "</table>"
-        )
-    return "\n".join(out)
