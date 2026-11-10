@@ -17,6 +17,8 @@ NOTICE_LABELS = {
     "quote_not_found": "Quote not found in notes (stated → inferred)",
     "quantity_dropped": "Quantity ignored (number not in the quote)",
     "unknown_feature": "Unknown feature ignored",
+    "catch_all_feature_removed": "Catch-all feature match removed (notes did not ask for it)",
+    "second_look_match": "Unmatched need matched on a second, focused reading",
     "quantity_made_mandatory": "Stated number made a must-have limit",
     "possible_personal_data": "Notes looked like real client data",
     "instruction_like_text": "Notes contained instruction-like text",
@@ -25,6 +27,7 @@ NOTICE_LABELS = {
     "stale_plan_facts": "Plan facts older than the limit",
     "stale_help_pages": "Help pages older than the limit",
     "unused_count": "Count in notes not used by any requirement",
+    "count_attached": "Stated count linked to a users or locations limit by code",
 }
 
 

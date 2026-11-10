@@ -19,7 +19,7 @@ describe('DraftPage', () => {
     await userEvent.type(screen.getByLabelText('Client notes'), 'Managers approve orders')
     await userEvent.click(screen.getByRole('button', { name: 'Create draft' }))
 
-    expect(await screen.findByText(/Draft for consultant review/)).toBeInTheDocument()
+    expect(await screen.findByText(/Draft for you to review/)).toBeInTheDocument()
     const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('/api/drafts')
     expect(JSON.parse(init.body)).toEqual({ notes: 'Managers approve orders' })
@@ -51,7 +51,7 @@ describe('DraftPage', () => {
     render(<DraftPage />)
     await userEvent.type(screen.getByLabelText('Client notes'), 'secret client notes')
     await userEvent.click(screen.getByRole('button', { name: 'Create draft' }))
-    await screen.findByText(/Draft for consultant review/)
+    await screen.findByText(/Draft for you to review/)
     expect(setItem).not.toHaveBeenCalled()
   })
 })

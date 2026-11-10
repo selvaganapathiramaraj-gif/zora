@@ -422,6 +422,35 @@ def test_flow_without_plan_facts_checks_nothing_and_says_so(engine, monkeypatch)
     assert "matched no verified feature and were not checked" in text_out
 
 
+def test_a_count_the_model_left_unlinked_still_limits_the_plan(engine, monkeypatch):
+    """Replays manual Test 3 (2026-11-10): "6 people" read, but linked to no feature, so a
+    5-user plan was suggested. Code now links the count to the Users limit."""
+    monkeypatch.setitem(search_module.MIN_SIMILARITY, "fake-model", 0.5)
+    add_facts(engine, {
+        "Test Plan 1": {"Sales approval": "not_included", "Users": ("limited", Decimal(3), "users", False)},
+        "Test Plan 2": {"Sales approval": "included", "Users": ("limited", Decimal(5), "users", False)},
+        "Test Plan 3": {"Sales approval": "included", "Users": ("limited", Decimal(10), "users", False)},
+    })
+    notes = "6 people will use the system. A manager must approve every sales invoice before it is sent."
+    response = {
+        "requirements": [
+            {"text": "Manager approval for sales invoices", "quote": "A manager must approve every sales invoice before it is sent",
+             "kind": "explicit", "mandatory": True, "quantity": None, "quantity_unit": None,
+             "features": [{"product": BOOKS, "feature": "Sales approval"}]},
+            {"text": "6 users", "quote": "6 people will use the system", "kind": "explicit", "mandatory": True,
+             "quantity": 6, "quantity_unit": "people", "features": []},
+        ],
+        "unknowns": ["Does the client need e-invoicing or e-way bills?"],
+        "questions": [{"question": "Does the client need e-invoicing or e-way bills?", "why": ""}],
+    }
+    assessment = flow(engine, response, notes)
+
+    assert assessment.products[0].recommended.plan == "Test Plan 3"
+    assert [f.feature for f in assessment.extraction.requirements[1].features] == ["Users"]
+    assert "count_attached" in {n.code for n in assessment.warnings}
+    assert len(assessment.questions) == 1 and assessment.extraction.unknowns == []
+
+
 def test_limited_feature_without_quantity_raises_a_question(engine, monkeypatch):
     monkeypatch.setitem(search_module.MIN_SIMILARITY, "fake-model", 0.5)
     add_facts(engine, {"Test Plan 1": {"Users": ("limited", Decimal(3), "users", False)}})
@@ -430,3 +459,74 @@ def test_limited_feature_without_quantity_raises_a_question(engine, monkeypatch)
     assessment = flow(engine, response)
     assert assessment.products[0].recommended.outcome == CONDITIONAL
     assert any("How much does the client need for Users" in q.question for q in assessment.questions)
+
+
+def test_a_stated_number_against_a_plan_with_no_published_limit_is_confirmed_with_zoho():
+    outcome, reason, unverified = evaluate("limited", False, None, None, 5, "users")
+    assert outcome == CONDITIONAL and not unverified
+    assert "confirm with Zoho that it covers 5 users" in reason
+
+
+def test_a_stated_number_is_not_asked_again_when_a_plan_has_no_published_limit(engine, monkeypatch):
+    monkeypatch.setitem(search_module.MIN_SIMILARITY, "fake-model", 0.5)
+    add_facts(engine, {"Test Plan 1": {"Users": ("limited", None, None, False)}})
+    response = dict(VALID, requirements=[{
+        "text": "5 users", "quote": "5 users", "kind": "explicit", "mandatory": True,
+        "quantity": 5, "quantity_unit": "users", "features": [{"product": BOOKS, "feature": "Users"}],
+    }])
+    assessment = flow(engine, response, "5 users.")
+    assert assessment.products[0].recommended.outcome == CONDITIONAL
+    assert not any("How much does the client need" in q.question for q in assessment.questions)
+
+
+# Second look at needs the full reading left unmatched
+
+CATALOGUE = [("Zoho Billing", "Coupon management"), ("Zoho Billing", "Metered billing"), ("Zoho Billing", "Users")]
+
+
+def unmatched_extraction():
+    return Extraction(requirements=[
+        Requirement(text="Bill by usage", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Billing", feature="Metered billing")]),
+        Requirement(text="Offer discount coupons to new customers", quote="discount coupons",
+                    kind="explicit", mandatory=True),
+        Requirement(text="5 users", kind="explicit", mandatory=True, quantity=5, quantity_unit="users"),
+    ])
+
+
+def test_second_look_matches_an_unmatched_need_and_says_so():
+    llm = FakeLLM({"feature": "Zoho Billing: Coupon management"})
+    extraction = unmatched_extraction()
+    [notice] = pipeline.extract.second_look(llm, extraction, CATALOGUE,
+                                            {("Zoho Billing", "Coupon management"): "Discount codes."})
+    assert [(f.product, f.feature) for f in extraction.requirements[1].features] == [("Zoho Billing", "Coupon management")]
+    assert notice.code == "second_look_match" and notice.requirement == 2
+    # One call only: matched needs and counts (linked by code) are not asked again.
+    [(system, user, schema)] = llm.prompts
+    assert "discount coupons" in user and "Discount codes." in user and "Bill by usage" not in user
+    assert schema["properties"]["feature"]["enum"][-1] == "none"
+    assert extraction.requirements[2].features == []
+
+
+@pytest.mark.parametrize("answer", [{"feature": "none"}, {"feature": "Zoho Books: Invented"}, LLMError("down")])
+def test_second_look_leaves_the_need_unmatched_when_nothing_fits_or_the_model_fails(answer):
+    extraction = unmatched_extraction()
+    assert pipeline.extract.second_look(FakeLLM(answer), extraction, CATALOGUE) == []
+    assert extraction.requirements[1].features == []
+
+
+def test_second_look_does_nothing_without_a_catalogue():
+    llm = FakeLLM()
+    assert pipeline.extract.second_look(llm, unmatched_extraction(), []) == []
+    assert llm.prompts == []
+
+
+def test_a_limit_without_a_number_is_partly_included_and_no_number_is_asked(engine, monkeypatch):
+    monkeypatch.setitem(search_module.MIN_SIMILARITY, "fake-model", 0.5)
+    add_facts(engine, {"Test Plan 1": {"Matching": "limited"}, "Test Plan 2": {"Matching": "included"}})
+    response = dict(VALID, requirements=[dict(VALID["requirements"][0], features=[{"product": BOOKS, "feature": "Matching"}])])
+    assessment = flow(engine, response)
+    first, second = assessment.products[0].plans
+    assert first.outcome == CONDITIONAL and "partly included" in first.checks[0].reason
+    assert assessment.products[0].recommended.plan == "Test Plan 2"  # the full fit beats a partial one
+    assert not any("How much does the client need" in q.question for q in assessment.questions)

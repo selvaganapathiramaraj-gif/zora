@@ -17,9 +17,12 @@ SEVERITY = {
     "quote_not_found": "medium",
     "quantity_dropped": "medium",
     "unknown_feature": "medium",
+    "second_look_match": "medium",
+    "catch_all_feature_removed": "medium",
     "stale_plan_facts": "medium",
     "stale_help_pages": "medium",
     "quantity_made_mandatory": "info",
+    "count_attached": "info",
     "evidence_example_amounts": "info",
 }
 

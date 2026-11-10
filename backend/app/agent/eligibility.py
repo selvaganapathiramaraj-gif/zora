@@ -53,6 +53,8 @@ class Check:
     availability: str | None = None
     source_url: str | None = None
     verified_at: date | None = None
+    # The plan's numeric limit, when the fact has one (used to decide whether to ask for a number).
+    limit_value: Decimal | None = None
 
 
 @dataclass
@@ -92,8 +94,15 @@ def evaluate(
     if availability == "included":
         return PASS, "Included.", False
     if availability == "limited":
-        limit = f"{limit_value.normalize():f} {limit_unit}" if limit_value is not None else "a limit"
-        if quantity is None or limit_value is None or not same_unit(quantity_unit, limit_unit, synonyms or {}):
+        if quantity is not None and limit_value is None:
+            unit = f" {quantity_unit}" if quantity_unit else ""
+            return CONDITIONAL, (
+                f"No published limit for this plan; confirm with Zoho that it covers {quantity}{unit}."
+            ), False
+        if limit_value is None:
+            return CONDITIONAL, "Only partly included in this plan; check the source for what it covers.", False
+        limit = f"{limit_value.normalize():f} {limit_unit}"
+        if quantity is None or not same_unit(quantity_unit, limit_unit, synonyms or {}):
             return CONDITIONAL, f"Limited to {limit}; the client's need is not known in the same unit.", False
         if quantity <= limit_value:
             return PASS, f"Limited to {limit}; the client needs {quantity}.", False
@@ -168,6 +177,7 @@ def assess(
                     fact.availability if fact else None,
                     fact.url if fact else None,
                     fact.verified_at if fact else None,
+                    fact.limit_value if fact else None,
                 )
                 (checks if requirement.mandatory else optional_checks).append(check)
             plan_results.append(

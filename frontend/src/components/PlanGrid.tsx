@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { safeUrl } from '../api'
-import { OUTCOME_LABEL } from '../labels'
+import { OUTCOME_LABEL, plainReason } from '../labels'
 import type { Check, Outcome, ProductResult, Requirement } from '../types'
 import { ExternalLink, OutcomeBadge, Tag } from './ui'
 
@@ -55,7 +55,7 @@ export function PlanGrid({ product, requirements }: { product: ProductResult; re
           <thead>
             <tr>
               <th className="sticky left-0 z-10 min-w-56 border-b border-slate-200 bg-white p-2 text-left font-medium text-slate-600">
-                Requirement
+                Need
               </th>
               {product.plans.map((plan) => {
                 const suggested = plan.plan === product.recommended
@@ -84,7 +84,7 @@ export function PlanGrid({ product, requirements }: { product: ProductResult; re
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-slate-500">#{row.requirement}</span>
                       <span className="text-slate-900">{requirement?.text ?? row.feature}</span>
-                      {row.optional && <Tag>Optional</Tag>}
+                      {row.optional && <Tag>Nice to have</Tag>}
                     </div>
                     <div className="text-xs text-slate-500">{row.feature}</div>
                   </th>
@@ -93,7 +93,7 @@ export function PlanGrid({ product, requirements }: { product: ProductResult; re
                     if (!check) return <td key={plan.plan} className="border-b border-slate-100 p-1 text-center text-slate-300">–</td>
                     const cell = CELL[check.outcome]
                     const isSelected = selected?.plan === plan.plan && selected.row.key === row.key
-                    const label = `${plan.plan}, ${row.feature}: ${OUTCOME_LABEL[check.outcome]}${check.unverified ? ', unverified' : ''}`
+                    const label = `${plan.plan}, ${row.feature}: ${OUTCOME_LABEL[check.outcome]}${check.unverified ? ', not confirmed' : ''}`
                     return (
                       <td
                         key={plan.plan}
@@ -125,19 +125,19 @@ export function PlanGrid({ product, requirements }: { product: ProductResult; re
               {selected.plan} · {detail.feature}
             </span>
             <OutcomeBadge outcome={detail.outcome} />
-            {detail.unverified && <Tag tone="amber">Unverified</Tag>}
+            {detail.unverified && <Tag tone="amber">Not confirmed</Tag>}
           </div>
-          <p className="mt-1 text-slate-700">{detail.reason}</p>
+          <p className="mt-1 text-slate-700">{plainReason(detail)}</p>
           {detail.source_url && (
             <p className="mt-1 text-slate-600">
-              Source: <ExternalLink href={safeUrl(detail.source_url)}>{detail.source_url}</ExternalLink>
-              {detail.verified_at && <>, verified {detail.verified_at}</>}
+              Checked on: <ExternalLink href={safeUrl(detail.source_url)}>{detail.source_url}</ExternalLink>
+              {detail.verified_at && <> on {detail.verified_at}</>}
             </p>
           )}
         </div>
       ) : (
         <p className="mt-2 text-xs text-slate-500">
-          ✓ pass · ! conditional · ✕ fail · ? unverified (counts as fail). Click a cell for the reason and source.
+          ✓ fits · ! fits, check · ✕ doesn't fit · ? not confirmed yet (treated as doesn't fit). Click a box to see why.
         </p>
       )}
     </div>

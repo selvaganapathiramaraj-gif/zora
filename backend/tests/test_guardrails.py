@@ -5,7 +5,7 @@ import pytest
 
 from app.agent import guardrails
 from app.agent.eligibility import Check, PlanResult, ProductResult
-from app.agent.schemas import Extraction, Question, Requirement
+from app.agent.schemas import Extraction, FeatureRef, Question, Requirement
 
 PLANS = {"Standard", "Premium", "Elite", "Enterprise Edition"}
 
@@ -136,17 +136,59 @@ def test_a_count_no_requirement_uses_is_flagged():
     notes = "Small firm, 4 people will use the system. Two offices. Need e-invoices."
     extraction = Extraction(requirements=[
         Requirement(text="e-invoices", kind="explicit", mandatory=True),
-        Requirement(text="two offices", kind="explicit", mandatory=True, quantity=2, quantity_unit="offices"),
+        Requirement(text="two offices", kind="explicit", mandatory=True, quantity=2, quantity_unit="offices",
+                    features=[FeatureRef(product="Zoho Books", feature="Locations")]),
     ])
     [notice] = guardrails.unused_counts(notes, extraction, SYNONYMS)
     assert notice.code == "unused_count" and "4 users" in notice.message and "2 locations" not in notice.message
 
 
+def test_a_count_carried_by_a_requirement_with_no_feature_is_still_flagged():
+    notes = "6 people will use the system."
+    extraction = Extraction(requirements=[
+        Requirement(text="6 users", kind="explicit", mandatory=True, quantity=6, quantity_unit="people"),
+    ])
+    [notice] = guardrails.unused_counts(notes, extraction, SYNONYMS)
+    assert "6 users" in notice.message
+
+
+def test_counts_are_linked_to_users_and_locations_of_every_product_in_the_draft():
+    catalogue = [("Zoho Books", "Users"), ("Zoho Books", "Locations"), ("Zoho Books", "Approvals"),
+                 ("Zoho Billing", "Users"), ("Zoho Billing", "Dunning")]
+    extraction = Extraction(requirements=[
+        Requirement(text="approvals", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="Approvals")]),
+        Requirement(text="dunning", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Billing", feature="Dunning")]),
+        Requirement(text="6 users", kind="explicit", mandatory=True, quantity=6, quantity_unit="people"),
+        Requirement(text="2 offices", kind="explicit", mandatory=True, quantity=2, quantity_unit="offices",
+                    features=[FeatureRef(product="Zoho Books", feature="Locations")]),
+        Requirement(text="200 retailers", kind="explicit", mandatory=True, quantity=200, quantity_unit="retailers"),
+    ])
+    notices = guardrails.attach_counts(extraction, catalogue, SYNONYMS)
+
+    users, offices, retailers = extraction.requirements[2:]
+    assert {(f.product, f.feature) for f in users.features} == {("Zoho Books", "Users"), ("Zoho Billing", "Users")}
+    assert [(f.product, f.feature) for f in offices.features] == [("Zoho Books", "Locations")]  # Billing has no Locations here
+    assert retailers.features == []  # not a licence count
+    assert [n.code for n in notices] == ["count_attached"] and notices[0].requirement == 3
+
+
+def test_counts_are_not_linked_when_no_product_is_in_the_draft():
+    extraction = Extraction(requirements=[
+        Requirement(text="6 users", kind="explicit", mandatory=True, quantity=6, quantity_unit="users"),
+    ])
+    assert guardrails.attach_counts(extraction, [("Zoho Books", "Users")], SYNONYMS) == []
+    assert extraction.requirements[0].features == []
+
+
 def test_counts_used_by_requirements_are_not_flagged():
     notes = "We have 12 users across 3 branches."
     extraction = Extraction(requirements=[
-        Requirement(text="users", kind="explicit", mandatory=True, quantity=12, quantity_unit="users"),
-        Requirement(text="branches", kind="explicit", mandatory=True, quantity=3, quantity_unit="branches"),
+        Requirement(text="users", kind="explicit", mandatory=True, quantity=12, quantity_unit="users",
+                    features=[FeatureRef(product="Zoho Books", feature="Users")]),
+        Requirement(text="branches", kind="explicit", mandatory=True, quantity=3, quantity_unit="branches",
+                    features=[FeatureRef(product="Zoho Books", feature="Locations")]),
     ])
     assert guardrails.unused_counts(notes, extraction, SYNONYMS) == []
 
@@ -159,6 +201,33 @@ def test_numbers_that_are_not_counts_of_users_or_locations_are_ignored():
 def test_count_with_a_word_in_between_is_found():
     [notice] = guardrails.unused_counts("Around 8 finance people need access.", Extraction(requirements=[]), SYNONYMS)
     assert "8 users" in notice.message
+
+
+# Catch-all features
+
+
+def test_a_catch_all_feature_the_notes_do_not_ask_for_is_removed():
+    extraction = Extraction(requirements=[
+        Requirement(text="Room booking and housekeeping schedules", quote="room booking", kind="explicit",
+                    mandatory=True, features=[FeatureRef(product="Zoho Books", feature="Custom modules"),
+                                              FeatureRef(product="Zoho Books", feature="Approvals")]),
+    ])
+    [notice] = guardrails.catch_all_features(extraction)
+    assert notice.code == "catch_all_feature_removed" and notice.requirement == 1
+    assert [f.feature for f in extraction.requirements[0].features] == ["Approvals"]
+
+
+@pytest.mark.parametrize("text, quote", [
+    ("Track equipment rentals as a custom module", ""),
+    ("Equipment rental records", "they want a Custom record for rentals"),
+])
+def test_a_catch_all_feature_the_notes_ask_for_is_kept(text, quote):
+    extraction = Extraction(requirements=[
+        Requirement(text=text, quote=quote, kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="Custom modules")]),
+    ])
+    assert guardrails.catch_all_features(extraction) == []
+    assert len(extraction.requirements[0].features) == 1
 
 
 # Example amounts in evidence

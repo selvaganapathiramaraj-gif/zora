@@ -10,7 +10,7 @@ Every guardrail returns Notices with its own code, so /stats can count it.
 import re
 from datetime import date, datetime
 
-from app.agent.schemas import Extraction, Notice
+from app.agent.schemas import Extraction, FeatureRef, Notice
 
 # --- Input: personal data (warn only; the notes are never stored or logged) ---
 
@@ -121,6 +121,73 @@ _NUMBER_WORDS = (
 ).split()
 
 
+COUNT_FEATURES = {"users": "Users", "locations": "Locations"}
+
+
+# Features that could be stretched to cover almost any need, so the small model uses them as a
+# catch-all ("room booking" -> Custom modules). A match is kept only if the requirement's own
+# words ask for it.
+CATCH_ALL_FEATURES = {"Custom modules": ("custom",)}
+
+
+def catch_all_features(extraction: Extraction) -> list[Notice]:
+    """Remove catch-all feature matches the notes do not ask for. Fails safe: the need is then
+    reported as not checked, never as fitting."""
+    notices = []
+    for number, requirement in enumerate(extraction.requirements, 1):
+        words = f"{requirement.text} {requirement.quote}".lower()
+        removed = [
+            ref for ref in requirement.features
+            if ref.feature in CATCH_ALL_FEATURES and not any(w in words for w in CATCH_ALL_FEATURES[ref.feature])
+        ]
+        if not removed:
+            continue
+        requirement.features = [ref for ref in requirement.features if ref not in removed]
+        names = sorted({ref.feature for ref in removed})
+        notices.append(Notice(
+            "catch_all_feature_removed",
+            f"Requirement {number} was matched to {', '.join(names)}, which could be stretched to cover "
+            "almost any need, but the notes do not ask for anything custom. The match was removed; "
+            "if a custom build is wanted, check it yourself.",
+            number,
+        ))
+    return notices
+
+
+def attach_counts(
+    extraction: Extraction, catalogue: list[tuple[str, str]], synonyms: dict[str, str]
+) -> list[Notice]:
+    """Check every stated count of users or locations against those limits.
+
+    The model sometimes reads "6 people" correctly but links it to no feature,
+    so the plan check never sees the limit. A licence count applies to every
+    product in the draft, so code links it to each product's Users or
+    Locations feature. This only adds limits, so it can never make a plan fit
+    that otherwise would not.
+    """
+    known = set(catalogue)
+    products = sorted({ref.product for r in extraction.requirements for ref in r.features})
+    notices = []
+    for number, requirement in enumerate(extraction.requirements, 1):
+        if requirement.quantity is None:
+            continue
+        unit = (requirement.quantity_unit or "").strip().lower()
+        feature = COUNT_FEATURES.get(synonyms.get(unit, unit))
+        if feature is None:
+            continue
+        linked = {(ref.product, ref.feature) for ref in requirement.features}
+        added = [p for p in products if (p, feature) in known and (p, feature) not in linked]
+        requirement.features.extend(FeatureRef(product=p, feature=feature) for p in added)
+        if added:
+            notices.append(Notice(
+                "count_attached",
+                f"Requirement {number} ({requirement.quantity} {unit}) was checked against the "
+                f"{feature.lower()} limit of {', '.join(added)}.",
+                number,
+            ))
+    return notices
+
+
 def unused_counts(notes: str, extraction: Extraction, synonyms: dict[str, str]) -> list[Notice]:
     """Find "4 people" or "two offices" in the notes when no requirement carries that number.
 
@@ -136,8 +203,12 @@ def unused_counts(notes: str, extraction: Extraction, synonyms: dict[str, str]) 
     for match in re.finditer(rf"\b({number})\s+(?:\w+\s+)?({words})\b", notes, re.IGNORECASE):
         raw, unit = match.group(1).lower(), synonyms[match.group(2).lower()]
         value = _NUMBER_WORDS.index(raw) + 1 if raw in _NUMBER_WORDS else int(raw.replace(",", ""))
+        # Used only if a requirement carries the number AND is linked to a feature;
+        # a count with no feature never reaches the plan check.
         used = any(
-            r.quantity == value and synonyms.get((r.quantity_unit or "").lower(), (r.quantity_unit or "").lower()) == unit
+            r.quantity == value
+            and r.features
+            and synonyms.get((r.quantity_unit or "").lower(), (r.quantity_unit or "").lower()) == unit
             for r in extraction.requirements
         )
         if not used:

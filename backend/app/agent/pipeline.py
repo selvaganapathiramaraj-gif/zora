@@ -103,8 +103,12 @@ def _limit_questions(products: list[ProductResult], extraction: Extraction) -> l
     for product in products:
         for plan in product.plans:
             for check in plan.checks:
-                if check.availability == "limited" and check.outcome == CONDITIONAL:
-                    requirement = extraction.requirements[check.requirement - 1]
+                requirement = extraction.requirements[check.requirement - 1]
+                # A stated number is not asked again; a plan with no published limit is a
+                # question for Zoho, which the plan check already says.
+                # A limit with no number (such as "2-way matching only") is not a quantity to ask for.
+                if (check.availability == "limited" and check.outcome == CONDITIONAL
+                        and requirement.quantity is None and check.limit_value is not None):
                     questions.append(
                         Question(
                             question=f"How much does the client need for {check.feature} (requirement "
@@ -134,8 +138,11 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
         known = catalogue(session)
         input_notices = guardrails.personal_data(notes) + guardrails.instruction_like(notes)
         step = "extract"
-        extraction, warnings = extract.extract(llm, notes, known, descriptions=descriptions(session))
+        meanings = descriptions(session)
+        extraction, warnings = extract.extract(llm, notes, known, descriptions=meanings)
         warnings = input_notices + warnings + guardrails.scrub_model_text(extraction, plan_names(session))
+        warnings += extract.second_look(llm, extraction, known, meanings)
+        warnings += guardrails.catch_all_features(extraction)
         mark = lap("extract", started)
         step = "eligibility"
         for number, requirement in enumerate(extraction.requirements, 1):
@@ -148,6 +155,7 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
                     number,
                 ))
         synonyms = eligibility.load_unit_synonyms()
+        warnings += guardrails.attach_counts(extraction, known, synonyms)
         warnings += guardrails.unused_counts(notes, extraction, synonyms)
         products = eligibility.assess(session, extraction.requirements, synonyms=synonyms)
         mark = lap("eligibility", mark)
@@ -175,7 +183,11 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
             "No plan facts are loaded, so no requirement could be matched to a catalogue feature "
             "and no plan could be checked.",
         ))
-    questions = list({q.question: q for q in extraction.questions + _limit_questions(products, extraction)}.values())
+    same = lambda text: " ".join(text.lower().split()).rstrip("?. ")
+    questions = list({same(q.question): q for q in extraction.questions + _limit_questions(products, extraction)}.values())
+    # The model sometimes writes the same point as a question and as an unknown.
+    asked = {same(q.question) for q in questions}
+    extraction.unknowns = list({same(u): u for u in extraction.unknowns if same(u) not in asked}.values())
     return Assessment(
         notes_fingerprint=fingerprint(notes),
         created_at=started,
