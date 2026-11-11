@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.agent import pipeline, report
+from app.agent import pipeline, report, router
 from app.agent.eligibility import CONDITIONAL, FAIL, PASS, assess, evaluate, load_unit_synonyms, same_unit
 from app.agent.extract import ExtractionError, build_prompt, check, extract, numbers_in
 from app.ingestion import feature_descriptions
@@ -28,6 +28,8 @@ class FakeLLM:
         self.prompts = []
 
     def complete_json(self, system, user, schema):
+        if system == router.SYSTEM:
+            return {"describes_client": True, "asks_about_zoho": False, "finance_related": True}  # the router, when a test is not about it
         self.prompts.append((system, user, schema))
         response = self.responses.pop(0)
         if isinstance(response, Exception):
@@ -453,10 +455,13 @@ def test_a_count_the_model_left_unlinked_still_limits_the_plan(engine, monkeypat
 
 def test_limited_feature_without_quantity_raises_a_question(engine, monkeypatch):
     monkeypatch.setitem(search_module.MIN_SIMILARITY, "fake-model", 0.5)
-    add_facts(engine, {"Test Plan 1": {"Users": ("limited", Decimal(3), "users", False)}})
-    response = dict(VALID, requirements=[dict(VALID["requirements"][0], quote="",  kind="inferred",
-                                              features=[{"product": BOOKS, "feature": "Users"}])])
-    assessment = flow(engine, response)
+    add_facts(engine, {"Test Plan 1": {"Users": ("limited", Decimal(3), "users", False), "Approvals": "included"}})
+    response = dict(VALID, requirements=[
+        dict(VALID["requirements"][0], features=[{"product": BOOKS, "feature": "Approvals"}]),
+        dict(VALID["requirements"][0], text="Users", quote="", kind="inferred",
+             features=[{"product": BOOKS, "feature": "Users"}]),
+    ])
+    assessment = flow(engine, response, "Managers must approve every sales order.")  # no number stated
     assert assessment.products[0].recommended.outcome == CONDITIONAL
     assert any("How much does the client need for Users" in q.question for q in assessment.questions)
 
@@ -469,12 +474,12 @@ def test_a_stated_number_against_a_plan_with_no_published_limit_is_confirmed_wit
 
 def test_a_stated_number_is_not_asked_again_when_a_plan_has_no_published_limit(engine, monkeypatch):
     monkeypatch.setitem(search_module.MIN_SIMILARITY, "fake-model", 0.5)
-    add_facts(engine, {"Test Plan 1": {"Users": ("limited", None, None, False)}})
-    response = dict(VALID, requirements=[{
+    add_facts(engine, {"Test Plan 1": {"Users": ("limited", None, None, False), "Approvals": "included"}})
+    response = dict(VALID, requirements=[dict(VALID["requirements"][0], features=[{"product": BOOKS, "feature": "Approvals"}]), {
         "text": "5 users", "quote": "5 users", "kind": "explicit", "mandatory": True,
         "quantity": 5, "quantity_unit": "users", "features": [{"product": BOOKS, "feature": "Users"}],
     }])
-    assessment = flow(engine, response, "5 users.")
+    assessment = flow(engine, response, "Approve orders. 5 users.")
     assert assessment.products[0].recommended.outcome == CONDITIONAL
     assert not any("How much does the client need" in q.question for q in assessment.questions)
 
@@ -513,6 +518,25 @@ def test_second_look_leaves_the_need_unmatched_when_nothing_fits_or_the_model_fa
     extraction = unmatched_extraction()
     assert pipeline.extract.second_look(FakeLLM(answer), extraction, CATALOGUE) == []
     assert extraction.requirements[1].features == []
+
+
+def test_second_look_does_not_bring_a_new_product_into_the_draft():
+    catalogue = CATALOGUE + [("Zoho Books", "Sales approval")]
+    llm = FakeLLM({"feature": "none"})
+    pipeline.extract.second_look(llm, unmatched_extraction(), catalogue)
+    [(_, user, schema)] = llm.prompts
+    # The full reading chose only Billing, so Books is not offered.
+    assert "Zoho Books" not in user and "Zoho Books: Sales approval" not in schema["properties"]["feature"]["enum"]
+
+
+def test_second_look_offers_every_product_when_none_was_chosen():
+    extraction = Extraction(requirements=[
+        Requirement(text="Offer discount coupons", quote="discount coupons", kind="explicit", mandatory=True),
+    ])
+    llm = FakeLLM({"feature": "none"})
+    pipeline.extract.second_look(llm, extraction, CATALOGUE + [("Zoho Books", "Sales approval")])
+    [(_, user, _)] = llm.prompts
+    assert "Zoho Books: Sales approval" in user and "Zoho Billing: Coupon management" in user
 
 
 def test_second_look_does_nothing_without_a_catalogue():

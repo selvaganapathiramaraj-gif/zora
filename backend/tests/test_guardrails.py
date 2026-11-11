@@ -203,6 +203,78 @@ def test_count_with_a_word_in_between_is_found():
     assert "8 users" in notice.message
 
 
+def mapped(*extra):
+    return Extraction(requirements=[
+        Requirement(text="GST invoices", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="Sales approval")]),
+        *extra,
+    ])
+
+
+def test_a_single_dropped_count_is_added_and_then_checked():
+    notes = "They run 3 shops, about 7 staff use the accounts."
+    extraction = mapped()
+    [notice] = guardrails.add_stated_counts(notes, extraction, {**SYNONYMS, "staff": "users"})
+    added = extraction.requirements[1]
+    assert (added.quantity, added.quantity_unit, added.quote, added.mandatory) == (7, "users", "7 staff", True)
+    assert notice.code == "count_added" and notice.requirement == 2
+    # attach_counts then links it, and unused_counts no longer warns.
+    guardrails.attach_counts(extraction, [("Zoho Books", "Users")], {**SYNONYMS, "staff": "users"})
+    assert guardrails.unused_counts(notes, extraction, {**SYNONYMS, "staff": "users"}) == []
+
+
+@pytest.mark.parametrize("notes, extra", [
+    ("40 people work there; 3 people will use the books.", []),  # two numbers: the consultant decides
+    ("12 users.", [Requirement(text="12 users", kind="explicit", mandatory=True, quantity=12,
+                               quantity_unit="people")]),  # already carried
+    ("About 200 retailers and 3 trucks a day.", []),  # not users or locations
+    ("Need GST invoices.", []),
+])
+def test_counts_are_not_added_when_ambiguous_carried_or_absent(notes, extra):
+    extraction = mapped(*extra)
+    before = len(extraction.requirements)
+    assert guardrails.add_stated_counts(notes, extraction, SYNONYMS) == []
+    assert len(extraction.requirements) == before
+
+
+def test_counts_are_not_added_when_no_product_is_in_the_draft():
+    extraction = Extraction(requirements=[Requirement(text="GST invoices", kind="explicit", mandatory=True)])
+    assert guardrails.add_stated_counts("5 users", extraction, SYNONYMS) == []
+
+
+def test_a_product_linked_only_by_a_count_is_removed():
+    extraction = Extraction(requirements=[
+        Requirement(text="e-invoices", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="e-Invoicing")]),
+        Requirement(text="4 users", kind="explicit", mandatory=True, quantity=4, quantity_unit="people",
+                    features=[FeatureRef(product="Zoho Books", feature="Users"),
+                              FeatureRef(product="Zoho Billing", feature="Users")]),
+    ])
+    [notice] = guardrails.count_only_products(extraction)
+    assert notice.code == "count_only_product_removed" and notice.requirement == 2
+    assert [(f.product, f.feature) for f in extraction.requirements[1].features] == [("Zoho Books", "Users")]
+
+
+def test_counts_of_products_the_notes_need_are_kept():
+    extraction = Extraction(requirements=[
+        Requirement(text="coupons", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Billing", feature="Coupon management")]),
+        Requirement(text="e-invoices", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="e-Invoicing")]),
+        Requirement(text="5 users", kind="explicit", mandatory=True, quantity=5, quantity_unit="users",
+                    features=[FeatureRef(product="Zoho Books", feature="Users"),
+                              FeatureRef(product="Zoho Billing", feature="Users")]),
+    ])
+    assert guardrails.count_only_products(extraction) == []
+    assert len(extraction.requirements[2].features) == 2
+
+
+def test_the_same_number_said_twice_is_one_count():
+    extraction = mapped()
+    [notice] = guardrails.add_stated_counts("5 users now. Yes, 5 users.", extraction, SYNONYMS)
+    assert extraction.requirements[1].quantity == 5
+
+
 # Catch-all features
 
 
@@ -228,6 +300,39 @@ def test_a_catch_all_feature_the_notes_ask_for_is_kept(text, quote):
     ])
     assert guardrails.catch_all_features(extraction) == []
     assert len(extraction.requirements[0].features) == 1
+
+
+def test_e_invoicing_is_removed_when_the_notes_only_ask_for_gst_invoices():
+    extraction = Extraction(requirements=[
+        Requirement(text="Need GST invoices", quote="Want GST invoices", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="e-Invoicing")]),
+    ])
+    [notice] = guardrails.specific_features(extraction)
+    assert notice.code == "specific_feature_removed" and notice.requirement == 1
+    assert extraction.requirements[0].features == []
+
+
+@pytest.mark.parametrize("text, quote", [
+    ("Generate e-invoices for B2B sales", ""),
+    ("GST compliance", "they must get an IRN for every B2B invoice"),
+    ("Report invoices", "upload to the IRP"),
+    ("Einvoicing", ""),
+])
+def test_e_invoicing_is_kept_when_the_notes_name_it(text, quote):
+    extraction = Extraction(requirements=[
+        Requirement(text=text, quote=quote, kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Billing", feature="E-Invoicing")]),
+    ])
+    assert guardrails.specific_features(extraction) == []
+    assert len(extraction.requirements[0].features) == 1
+
+
+def test_a_word_that_only_contains_irn_does_not_keep_e_invoicing():
+    extraction = Extraction(requirements=[
+        Requirement(text="Invoices for Kirner Traders", kind="explicit", mandatory=True,
+                    features=[FeatureRef(product="Zoho Books", feature="e-Invoicing")]),
+    ])
+    assert len(guardrails.specific_features(extraction)) == 1
 
 
 # Example amounts in evidence

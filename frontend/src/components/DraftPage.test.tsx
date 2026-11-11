@@ -25,6 +25,28 @@ describe('DraftPage', () => {
     expect(JSON.parse(init.body)).toEqual({ notes: 'Managers approve orders' })
   })
 
+  it('explains when the text is not client notes, and can send it anyway', async () => {
+    const routed = { kind: 'routed', route: 'zoho_question', notes_fingerprint: 'x', created_at: '2026-11-11T00:00:00Z', notices: [] }
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(routed), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify(assessment()), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    render(<DraftPage />)
+    await userEvent.type(screen.getByLabelText('Client notes'), 'What is the difference between Billing and Books?')
+    await userEvent.click(screen.getByRole('button', { name: 'Create draft' }))
+
+    expect(await screen.findByText(/looks like a question about Zoho/)).toBeInTheDocument()
+    expect(screen.queryByText(/Draft for you to review/)).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Treat as client notes anyway' }))
+    expect(await screen.findByText(/Draft for you to review/)).toBeInTheDocument()
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+      notes: 'What is the difference between Billing and Books?',
+      as_notes: true,
+    })
+  })
+
   it('shows the server message when the draft fails', async () => {
     respond(502, { detail: 'The draft could not be created. Check that Ollama is running.' })
     render(<DraftPage />)

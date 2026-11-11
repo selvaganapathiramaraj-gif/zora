@@ -5,7 +5,7 @@ the same content as the Markdown report, in a shape the screens can lay out.
 """
 
 from app.agent.guardrails import has_amounts
-from app.agent.pipeline import Assessment
+from app.agent.pipeline import Assessment, Routed
 
 # How prominently the app shows each notice.
 SEVERITY = {
@@ -19,12 +19,35 @@ SEVERITY = {
     "unknown_feature": "medium",
     "second_look_match": "medium",
     "catch_all_feature_removed": "medium",
+    "specific_feature_removed": "medium",
+    "count_added": "medium",
+    "count_only_product_removed": "info",
     "stale_plan_facts": "medium",
     "stale_help_pages": "medium",
     "quantity_made_mandatory": "info",
     "count_attached": "info",
     "evidence_example_amounts": "info",
+    "sent_as_notes": "info",
+    "router_unavailable": "info",
 }
+
+
+def _notices(warnings) -> list[dict]:
+    return [
+        {"code": n.code, "message": n.message, "requirement": n.requirement, "severity": SEVERITY.get(n.code, "medium")}
+        for n in warnings
+    ]
+
+
+def routed_dict(r: Routed) -> dict:
+    """No draft: the router judged the text not to be client notes. The screen words it."""
+    return {
+        "kind": "routed",
+        "route": r.route,
+        "notes_fingerprint": r.notes_fingerprint,
+        "created_at": r.created_at.isoformat(),
+        "notices": _notices(r.warnings),
+    }
 
 
 def _check(c) -> dict:
@@ -40,16 +63,16 @@ def _check(c) -> dict:
     }
 
 
-def to_dict(a: Assessment) -> dict:
+def to_dict(a: Assessment | Routed) -> dict:
+    if isinstance(a, Routed):
+        return routed_dict(a)
     v = a.data_version
     iso = lambda value: value.isoformat() if value else None
     return {
+        "kind": "assessment",
         "notes_fingerprint": a.notes_fingerprint,
         "created_at": a.created_at.isoformat(),
-        "notices": [
-            {"code": n.code, "message": n.message, "requirement": n.requirement, "severity": SEVERITY.get(n.code, "medium")}
-            for n in a.warnings
-        ],
+        "notices": _notices(a.warnings),
         "requirements": [
             {
                 "number": number,

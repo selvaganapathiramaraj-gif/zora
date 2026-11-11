@@ -88,6 +88,7 @@ export interface DataVersion {
 }
 
 export interface Assessment {
+  kind: 'assessment'
   notes_fingerprint: string
   created_at: string
   notices: Notice[]
@@ -100,9 +101,22 @@ export interface Assessment {
   timings: Record<string, number>
 }
 
+export type Route = 'zoho_question' | 'off_topic'
+
+/** No draft: the router judged the text not to be client notes (serialize.routed_dict). */
+export interface Routed {
+  kind: 'routed'
+  route: Route
+  notes_fingerprint: string
+  created_at: string
+  notices: Notice[]
+}
+
+export type DraftResult = Assessment | Routed
+
 export interface StatsRun {
   created_at: string
-  status: 'succeeded' | 'failed'
+  status: 'succeeded' | 'routed' | 'failed'
   failed_step: string | null
   error_kind: string | null
   duration_seconds: number
@@ -117,6 +131,7 @@ export interface StatsRun {
 export interface Stats {
   count: number
   failed: number
+  routed: number
   failed_steps: Record<string, number>
   median_seconds: number | null
   median_extract: number | null

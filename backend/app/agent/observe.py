@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.agent import pipeline
 from app.agent.llm import LLM
-from app.agent.pipeline import Assessment
+from app.agent.pipeline import Assessment, Routed
 from app.db.models import AgentRun
 from app.retrieval.embeddings import Embedder
 
@@ -69,8 +69,9 @@ def run_and_record(
     notes: str,
     run: Callable = pipeline.run,
     user_id: str | None = None,
-) -> Assessment:
-    """Run the agent, record the outcome, and return the assessment or re-raise the error."""
+    as_notes: bool = False,
+) -> Assessment | Routed:
+    """Run the agent, record the outcome, and return the result or re-raise the error."""
     started = time.perf_counter()
     base = {
         "user_id": user_id,
@@ -81,7 +82,7 @@ def run_and_record(
     }
     try:
         with Session(engine) as session:
-            assessment = run(session, llm, embedder, notes)
+            assessment = run(session, llm, embedder, notes, as_notes=as_notes)
     except Exception as exc:
         duration = round(time.perf_counter() - started, 2)
         step = getattr(exc, "zora_step", "unknown")
@@ -94,6 +95,14 @@ def run_and_record(
         raise
 
     duration = round(time.perf_counter() - started, 2)
+    if isinstance(assessment, Routed):
+        notices = dict(Counter(n.code for n in assessment.warnings))
+        notices[f"routed_{assessment.route}"] = 1
+        _save(engine, AgentRun(status="routed", duration_seconds=duration, timings=assessment.timings,
+                               notices=notices, **base))
+        log.info("draft routed route=%s seconds=%s fingerprint=%s",
+                 assessment.route, duration, base["notes_fingerprint"])
+        return assessment
     facts = summary(assessment)
     version = assessment.data_version
     _save(engine, AgentRun(

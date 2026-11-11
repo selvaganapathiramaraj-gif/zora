@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { ApiError, createDraft } from '../api'
-import type { Assessment } from '../types'
+import type { DraftResult } from '../types'
 import { Report } from './Report'
+import { RoutedNotice } from './RoutedNotice'
 
 export const MAX_NOTES_CHARS = 20_000
 
@@ -37,7 +38,7 @@ export function DraftPage() {
   const [running, setRunning] = useState(false)
   const [seconds, setSeconds] = useState(0)
   const [error, setError] = useState<string | null>(null)
-  const [assessment, setAssessment] = useState<Assessment | null>(null)
+  const [assessment, setAssessment] = useState<DraftResult | null>(null)
 
   useEffect(() => {
     if (!running) return
@@ -48,12 +49,16 @@ export function DraftPage() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
+    await run(false)
+  }
+
+  async function run(asNotes: boolean) {
     if (!notes.trim() || running) return
     setRunning(true)
     setError(null)
     setAssessment(null)
     try {
-      setAssessment(await createDraft(notes))
+      setAssessment(await createDraft(notes, asNotes))
     } catch (exc) {
       setError(exc instanceof ApiError ? exc.message : 'Something went wrong while creating the draft.')
     } finally {
@@ -115,7 +120,8 @@ export function DraftPage() {
           {error}
         </div>
       )}
-      {assessment && <Report assessment={assessment} />}
+      {assessment?.kind === 'routed' && <RoutedNotice result={assessment} onSendAnyway={() => run(true)} />}
+      {assessment?.kind === 'assessment' && <Report assessment={assessment} />}
     </div>
   )
 }

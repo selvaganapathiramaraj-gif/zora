@@ -33,6 +33,7 @@ export function StatsPage() {
       <p className="text-sm text-slate-600">From the last {stats.count} drafts. No client notes or requirement wording are stored.</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile label="Drafts" value={String(stats.count)} />
+        <Tile label="Not client notes" value={String(stats.routed ?? 0)} hint="Router: no draft made" />
         <Tile label="Failed" value={String(stats.failed)} hint={Object.entries(stats.failed_steps).map(([k, v]) => `${k}: ${v}`).join(', ')} />
         <Tile label="Median time" value={stats.median_seconds === null ? '–' : `${stats.median_seconds} s`} />
         <Tile label="Median reading time" value={stats.median_extract === null ? '–' : `${stats.median_extract} s`} />
@@ -97,7 +98,7 @@ export function StatsPage() {
                 {stats.recent.map((r) => (
                   <tr key={r.created_at + r.notes_fingerprint} className="border-b border-slate-100 align-top">
                     <td className="p-2 whitespace-nowrap">{new Date(r.created_at).toLocaleString()}</td>
-                    <td className="p-2">{r.status === 'succeeded' ? 'OK' : `Failed at ${r.failed_step} (${r.error_kind})`}</td>
+                    <td className="p-2">{r.status === 'succeeded' ? 'OK' : r.status === 'routed' ? 'Not client notes' : `Failed at ${r.failed_step} (${r.error_kind})`}</td>
                     <td className="p-2">{Math.round(r.duration_seconds)} s</td>
                     <td className="p-2">{r.requirements ?? '–'}{r.unmapped ? ` (${r.unmapped} unmatched)` : ''}</td>
                     <td className="p-2">{r.evidence_weak ?? '–'}</td>

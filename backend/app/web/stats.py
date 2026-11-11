@@ -18,6 +18,9 @@ NOTICE_LABELS = {
     "quantity_dropped": "Quantity ignored (number not in the quote)",
     "unknown_feature": "Unknown feature ignored",
     "catch_all_feature_removed": "Catch-all feature match removed (notes did not ask for it)",
+    "count_only_product_removed": "Product linked only by a user or location count removed",
+    "count_added": "Count of users or locations added by code",
+    "specific_feature_removed": "Specific feature match removed (notes did not name it)",
     "second_look_match": "Unmatched need matched on a second, focused reading",
     "quantity_made_mandatory": "Stated number made a must-have limit",
     "possible_personal_data": "Notes looked like real client data",
@@ -27,6 +30,10 @@ NOTICE_LABELS = {
     "stale_plan_facts": "Plan facts older than the limit",
     "stale_help_pages": "Help pages older than the limit",
     "unused_count": "Count in notes not used by any requirement",
+    "routed_zoho_question": "Router: a question about Zoho, no draft",
+    "routed_off_topic": "Router: not about Books, Billing or Procurement, no draft",
+    "sent_as_notes": "Sent as client notes anyway (router skipped)",
+    "router_unavailable": "Router did not answer; treated as client notes",
     "count_attached": "Stated count linked to a users or locations limit by code",
 }
 
@@ -52,7 +59,8 @@ def collect(engine: Engine, window: int = WINDOW) -> dict:
     return {
         "runs": runs,
         "count": len(runs),
-        "failed": len(runs) - len(ok),
+        "failed": sum(r.status == "failed" for r in runs),
+        "routed": Counter(code for r in runs if r.status == "routed" for code in r.notices if code.startswith("routed_")),
         "failed_steps": Counter(r.failed_step for r in runs if r.status == "failed"),
         "median_seconds": median([float(r.duration_seconds) for r in ok]),
         "median_extract": median([r.timings["extract"] for r in ok if "extract" in r.timings]),
@@ -69,6 +77,7 @@ def to_json(data: dict, recent: int = 20) -> dict:
     return {
         "count": data["count"],
         "failed": data["failed"],
+        "routed": sum(data["routed"].values()),
         "failed_steps": dict(data["failed_steps"]),
         "median_seconds": data["median_seconds"],
         "median_extract": data["median_extract"],

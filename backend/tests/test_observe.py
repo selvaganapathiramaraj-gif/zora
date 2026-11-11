@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
 
-from app.agent import observe
+from app.agent import observe, router
 from app.agent.extract import ExtractionError
 from app.db.models import EMBEDDING_DIMENSION, AgentRun, Base, Feature, Plan, PlanFeature, Product, Source
 from app.retrieval import search as search_module
@@ -22,6 +22,8 @@ class FakeLLM:
         self.response = response
 
     def complete_json(self, system, user, schema):
+        if system == router.SYSTEM:
+            return {"describes_client": True, "asks_about_zoho": False, "finance_related": True}
         if isinstance(self.response, Exception):
             raise self.response
         return self.response
@@ -106,14 +108,16 @@ def test_successful_draft_is_recorded_with_counts_and_codes(engine, facts):
     assert record.results == [{"product": "Zoho Books", "recommended": "Test Plan 1", "outcome": "pass",
                                "plans_checked": 1, "unverified_checks": 0}]
     assert record.plan_facts == 2 and record.llm_model == "fake-llm" and record.notes_chars == len(NOTES)
-    assert set(record.timings) == {"extract", "eligibility", "evidence"}
+    assert set(record.timings) == {"route", "extract", "eligibility", "evidence"}
 
 
 def test_a_dropped_count_puts_a_caution_under_the_recommendation(engine, facts):
     from app.agent import report
 
     response = dict(RESPONSE, requirements=RESPONSE["requirements"][:1])  # the model drops "12 users"
-    assessment = observe.run_and_record(engine, FakeLLM(response), FlatEmbedder(), NOTES)
+    # Two different numbers of people, so code cannot tell which one is the user count.
+    notes = NOTES + " 40 people work there."
+    assessment = observe.run_and_record(engine, FakeLLM(response), FlatEmbedder(), notes)
     text = report.render(assessment)
     assert "The notes mention 12 users" in text
     assert text.index("**Caution:**") < text.index("## Requirements")

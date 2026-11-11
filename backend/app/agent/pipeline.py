@@ -11,7 +11,7 @@ from datetime import date, datetime, timezone
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.agent import eligibility, evidence, extract, guardrails
+from app.agent import eligibility, evidence, extract, guardrails, router
 from app.agent.eligibility import CONDITIONAL, ProductResult
 from app.agent.llm import LLM
 from app.agent.schemas import Extraction, Notice, Question
@@ -45,6 +45,17 @@ class Assessment:
     evidence: list[evidence.Evidence]
     questions: list[Question]
     data_version: DataVersion
+    timings: dict[str, float] = field(default_factory=dict)
+
+
+@dataclass
+class Routed:
+    """The router judged the text not to be client notes, so no draft was made."""
+
+    route: str
+    notes_fingerprint: str
+    created_at: datetime
+    warnings: list[Notice]
     timings: dict[str, float] = field(default_factory=dict)
 
 
@@ -123,8 +134,13 @@ def fingerprint(notes: str) -> str:
     return hashlib.sha256(notes.encode()).hexdigest()[:12]
 
 
-def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=datetime.now) -> Assessment:
-    """Run every step. On failure the exception gains `zora_step` and `zora_timings`."""
+def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=datetime.now,
+        as_notes: bool = False) -> Assessment | Routed:
+    """Run every step. On failure the exception gains `zora_step` and `zora_timings`.
+
+    The router goes first, unless the consultant chose to send the text as client notes
+    (`as_notes`). Text it judges not to be client notes returns a Routed, with no draft.
+    """
     timings = {}
     started = clock(timezone.utc)
     step = "catalogue"
@@ -135,15 +151,31 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
         return now
 
     try:
-        known = catalogue(session)
         input_notices = guardrails.personal_data(notes) + guardrails.instruction_like(notes)
+        mark = started
+        if as_notes:
+            input_notices.append(Notice("sent_as_notes", "You chose to treat this text as client notes."))
+        else:
+            step = "route"
+            decision = router.route(llm, notes)
+            mark = lap("route", started)
+            if decision.fallback:
+                input_notices.append(Notice(
+                    "router_unavailable",
+                    "The check for what kind of text this is did not answer, so it was treated as client notes.",
+                ))
+            elif decision.route != router.CLIENT_NOTES:
+                return Routed(decision.route, fingerprint(notes), started, input_notices, timings)
+        step = "catalogue"
+        known = catalogue(session)
         step = "extract"
         meanings = descriptions(session)
         extraction, warnings = extract.extract(llm, notes, known, descriptions=meanings)
         warnings = input_notices + warnings + guardrails.scrub_model_text(extraction, plan_names(session))
         warnings += extract.second_look(llm, extraction, known, meanings)
         warnings += guardrails.catch_all_features(extraction)
-        mark = lap("extract", started)
+        warnings += guardrails.specific_features(extraction)
+        mark = lap("extract", mark)
         step = "eligibility"
         for number, requirement in enumerate(extraction.requirements, 1):
             if requirement.quantity is not None and not requirement.mandatory:
@@ -155,6 +187,8 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
                     number,
                 ))
         synonyms = eligibility.load_unit_synonyms()
+        warnings += guardrails.count_only_products(extraction)
+        warnings += guardrails.add_stated_counts(notes, extraction, synonyms)
         warnings += guardrails.attach_counts(extraction, known, synonyms)
         warnings += guardrails.unused_counts(notes, extraction, synonyms)
         products = eligibility.assess(session, extraction.requirements, synonyms=synonyms)

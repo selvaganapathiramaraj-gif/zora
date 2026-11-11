@@ -28,7 +28,7 @@ def clean_tables(engine):
 
 
 def client(engine, assess, **options):
-    app = TestClient(create_app(lambda notes, user_id=None: assess(notes), checks=lambda: {"database": True},
+    app = TestClient(create_app(lambda notes, user_id=None, as_notes=False: assess(notes), checks=lambda: {"database": True},
                                 engine=engine, **options))
     assert app.post("/api/login", json={"username": "tester", "password": PASSWORD}, headers=HEADERS).status_code == 200
     return app
@@ -107,3 +107,13 @@ def test_built_frontend_is_served_under_app(engine, tmp_path):
 
 def test_missing_frontend_build_is_not_mounted(engine, tmp_path):
     assert client(engine, lambda notes: None, frontend_dist=tmp_path).get("/app/").status_code == 404
+
+
+def test_the_choice_to_send_text_as_notes_reaches_the_agent(engine):
+    seen = []
+    app = TestClient(create_app(lambda notes, user_id=None, as_notes=False: seen.append(as_notes) or fake_assessment(),
+                                checks=lambda: {"database": True}, engine=engine))
+    app.post("/api/login", json={"username": "tester", "password": PASSWORD}, headers=HEADERS)
+    app.post("/api/drafts", json={"notes": "notes"}, headers=HEADERS)
+    app.post("/api/drafts", json={"notes": "notes", "as_notes": True}, headers=HEADERS)
+    assert seen == [False, True]

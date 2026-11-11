@@ -251,7 +251,7 @@ class DocumentChunk(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
-AGENT_RUN_STATUSES = ("succeeded", "failed")
+AGENT_RUN_STATUSES = ("succeeded", "routed", "failed")
 
 
 class AgentRun(Base):
@@ -264,7 +264,7 @@ class AgentRun(Base):
     __tablename__ = "agent_runs"
     __table_args__ = (
         CheckConstraint(_in_list("status", AGENT_RUN_STATUSES), name="status_valid"),
-        CheckConstraint("status = 'succeeded' OR failed_step IS NOT NULL", name="failed_has_step"),
+        CheckConstraint("status <> 'failed' OR failed_step IS NOT NULL", name="failed_has_step"),
         Index("ix_agent_runs_created_at", "created_at"),
     )
 

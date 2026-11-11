@@ -10,7 +10,7 @@ Every guardrail returns Notices with its own code, so /stats can count it.
 import re
 from datetime import date, datetime
 
-from app.agent.schemas import Extraction, FeatureRef, Notice
+from app.agent.schemas import Extraction, FeatureRef, Notice, Requirement
 
 # --- Input: personal data (warn only; the notes are never stored or logged) ---
 
@@ -154,6 +154,39 @@ def catch_all_features(extraction: Extraction) -> list[Notice]:
     return notices
 
 
+# Features the model reaches for when the notes name something broader. "GST invoices" are
+# ordinary tax invoices; e-invoicing (reporting to the IRP for an IRN) is a separate duty.
+# A match is kept only when the requirement uses one of these words.
+SPECIFIC_FEATURES = {
+    "e-Invoicing": ("e-invoic", "einvoic", "e invoic", "irn", "irp", "invoice registration"),
+    "E-Invoicing": ("e-invoic", "einvoic", "e invoic", "irn", "irp", "invoice registration"),
+}
+
+
+def specific_features(extraction: Extraction) -> list[Notice]:
+    """Remove matches to a specific feature that the notes do not name. Fails safe: the need
+    is then reported as not checked, never as fitting."""
+    notices = []
+    for number, requirement in enumerate(extraction.requirements, 1):
+        words = f"{requirement.text} {requirement.quote}".lower()
+        removed = [
+            ref for ref in requirement.features
+            if ref.feature in SPECIFIC_FEATURES
+            and not any(re.search(rf"\b{re.escape(w)}", words) for w in SPECIFIC_FEATURES[ref.feature])
+        ]
+        if not removed:
+            continue
+        requirement.features = [ref for ref in requirement.features if ref not in removed]
+        names = sorted({ref.feature for ref in removed})
+        notices.append(Notice(
+            "specific_feature_removed",
+            f"Requirement {number} was matched to {', '.join(names)}, but the notes do not mention it "
+            "by name. The match was removed; ask the client if they need it.",
+            number,
+        ))
+    return notices
+
+
 def attach_counts(
     extraction: Extraction, catalogue: list[tuple[str, str]], synonyms: dict[str, str]
 ) -> list[Notice]:
@@ -188,13 +221,32 @@ def attach_counts(
     return notices
 
 
-def unused_counts(notes: str, extraction: Extraction, synonyms: dict[str, str]) -> list[Notice]:
-    """Find "4 people" or "two offices" in the notes when no requirement carries that number.
+def count_only_products(extraction: Extraction) -> list[Notice]:
+    """Remove links to a product's Users or Locations when nothing else in the notes needs that
+    product. "4 people will use the system" applies to the products the client needs; it does
+    not show a need for another product, and would otherwise put that product in the draft."""
+    needed = {
+        ref.product for r in extraction.requirements for ref in r.features
+        if ref.feature not in COUNT_FEATURES.values()
+    }
+    notices = []
+    for number, requirement in enumerate(extraction.requirements, 1):
+        removed = [ref for ref in requirement.features
+                   if ref.feature in COUNT_FEATURES.values() and ref.product not in needed]
+        if not removed:
+            continue
+        requirement.features = [ref for ref in requirement.features if ref not in removed]
+        notices.append(Notice(
+            "count_only_product_removed",
+            f"Requirement {number} was linked to {', '.join(sorted({r.product for r in removed}))}, but nothing "
+            "else in the notes needs that product, so the link was removed.",
+            number,
+        ))
+    return notices
 
-    The model sometimes drops a count, and the plan check then ignores a limit
-    that could rule plans out. Code cannot safely add the requirement itself,
-    so it warns the consultant instead.
-    """
+
+def _counts_in(notes: str, synonyms: dict[str, str]) -> list[tuple[int, str, str]]:
+    """(value, unit, matched text) for each "4 people" or "two offices" in the notes."""
     if not synonyms:
         return []
     words = "|".join(re.escape(w) for w in sorted(synonyms, key=len, reverse=True))
@@ -203,6 +255,56 @@ def unused_counts(notes: str, extraction: Extraction, synonyms: dict[str, str]) 
     for match in re.finditer(rf"\b({number})\s+(?:\w+\s+)?({words})\b", notes, re.IGNORECASE):
         raw, unit = match.group(1).lower(), synonyms[match.group(2).lower()]
         value = _NUMBER_WORDS.index(raw) + 1 if raw in _NUMBER_WORDS else int(raw.replace(",", ""))
+        found.append((value, unit, match.group(0)))
+    return found
+
+
+def add_stated_counts(notes: str, extraction: Extraction, synonyms: dict[str, str]) -> list[Notice]:
+    """Add a count of users or locations that the model dropped, when it is unambiguous.
+
+    Only when the notes state exactly one number for that unit ("about 7 staff use the
+    accounts") and no requirement carries a number in that unit. Two different numbers
+    ("40 staff, 3 people in accounts") are left to the consultant (see unused_counts). A
+    count only adds a limit, so it can never make a plan fit that otherwise would not; it
+    may at most rule out a plan that would serve fewer people, which the notice explains.
+    Nothing is added when no product is in the draft, because there is no limit to check.
+    """
+    if not any(r.features for r in extraction.requirements):
+        return []
+    carried = {
+        synonyms.get((r.quantity_unit or "").strip().lower(), (r.quantity_unit or "").strip().lower())
+        for r in extraction.requirements if r.quantity is not None
+    }
+    notices = []
+    for unit in COUNT_FEATURES:
+        stated = [(value, text) for value, found_unit, text in _counts_in(notes, synonyms) if found_unit == unit]
+        if unit in carried or len({value for value, _ in stated}) != 1:
+            continue
+        value, text = stated[0]
+        extraction.requirements.append(Requirement(
+            text=f"{value} {unit}", quote=text, kind="explicit", mandatory=True,
+            quantity=value, quantity_unit=unit,
+        ))
+        number = len(extraction.requirements)
+        notices.append(Notice(
+            "count_added",
+            f"The notes say \"{text}\" but the AI did not list it, so requirement {number} ({value} {unit}) "
+            f"was added by code. If fewer {unit} will need the system, change the number before relying on "
+            "the plan.",
+            number,
+        ))
+    return notices
+
+
+def unused_counts(notes: str, extraction: Extraction, synonyms: dict[str, str]) -> list[Notice]:
+    """Find "4 people" or "two offices" in the notes when no requirement carries that number.
+
+    The model sometimes drops a count, and the plan check then ignores a limit
+    that could rule plans out. add_stated_counts adds a single unambiguous count;
+    anything left (two different numbers, or no product to check) is warned about.
+    """
+    found = []
+    for value, unit, _ in _counts_in(notes, synonyms):
         # Used only if a requirement carries the number AND is linked to a feature;
         # a count with no feature never reaches the plan check.
         used = any(

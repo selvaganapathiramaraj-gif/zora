@@ -174,7 +174,7 @@ def test_health_needs_no_sign_in_and_root_goes_to_the_app(engine):
 
 def test_drafts_record_who_ran_them(engine, user):
     seen = []
-    app = client(engine, assess=lambda notes, user_id=None: seen.append(user_id) or fake_assessment())
+    app = client(engine, assess=lambda notes, user_id=None, as_notes=False: seen.append(user_id) or fake_assessment())
     sign_in(app)
     assert app.post("/api/drafts", json={"notes": "notes"}, headers=HEADERS).status_code == 200
     with Session(engine) as session:

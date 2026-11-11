@@ -13,6 +13,7 @@ export function assessment(overrides: Partial<Assessment> = {}): Assessment {
     verified_at: '2026-11-01',
   })
   return {
+    kind: 'assessment',
     notes_fingerprint: 'abc123',
     created_at: '2026-11-08T10:00:00+00:00',
     notices: [{ code: 'quote_not_found', message: 'Requirement 1 quote not found.', requirement: 1, severity: 'medium' }],

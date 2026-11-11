@@ -134,7 +134,15 @@ def second_look(llm: LLM, extraction: Extraction, catalogue: list[tuple[str, str
     The full reading handles many needs at once and sometimes misses a match that is in
     the catalogue (for example "discount coupons" and Coupon management). Counts of users
     or locations are skipped: code links those (guardrails.attach_counts).
+
+    When the full reading already chose products, the second look may only pick features
+    of those products: a single loose match must not bring a whole new product into the
+    draft (for example "see who hasn't paid" matched to Billing's dunning rules for a
+    shop that only needs Books). A need it cannot match stays "not checked".
     """
+    in_draft = {ref.product for r in extraction.requirements for ref in r.features}
+    if in_draft:
+        catalogue = [(product, feature) for product, feature in catalogue if product in in_draft]
     if not catalogue:
         return []
     descriptions = descriptions or {}
