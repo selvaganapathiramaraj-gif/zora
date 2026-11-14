@@ -24,3 +24,16 @@ def engine():
     yield engine
     engine.dispose()
     command.downgrade(config, "base")
+
+
+def pytest_collection_modifyitems(config, items):
+    """Tests marked live call the real models through Ollama. They run only when asked
+    (ZORA_LIVE_TESTS=1) and never in CI, which has no Ollama."""
+    import os
+
+    if os.environ.get("ZORA_LIVE_TESTS") == "1" and not os.environ.get("CI"):
+        return
+    skip = pytest.mark.skip(reason="calls the real models; set ZORA_LIVE_TESTS=1 to run (never in CI)")
+    for item in items:
+        if "live" in item.keywords:
+            item.add_marker(skip)

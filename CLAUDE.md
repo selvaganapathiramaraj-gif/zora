@@ -14,10 +14,13 @@ The stack is Python, FastAPI, Pydantic, PostgreSQL with pgvector, Alembic, Pytes
 
 ## Commands
 
-Run from `backend/`. The first version runs natively (no Docker) against local PostgreSQL 18 with pgvector, using Python 3.12 in `.venv`. Databases: `zora_dev` and `zora_test`.
+Run from `backend/`. The first version runs natively (no Docker) against local PostgreSQL 18 with pgvector, using Python 3.12 in `.venv`. Databases: `zora_dev` and `zora_test`. Settings come from `backend/.env`; `.env.example` lists every setting in `app/config.py` with its default, and `tests/test_config.py` fails if the two drift apart.
+
+Dependencies are pinned to exact versions: `requirements.txt` holds what the app needs to run, and `requirements-dev.txt` adds the test tools (pytest). Install with `.venv/bin/pip install -r requirements-dev.txt`. When upgrading a package, change its pin, run the tests, and commit both together. `fastembed` (used only for the re-ranker experiments) is in neither file.
 
 ```sh
-.venv/bin/python -m pytest -q                                   # all tests
+.venv/bin/python -m pytest -q                                   # all tests (live tests skipped)
+ZORA_LIVE_TESTS=1 .venv/bin/python -m pytest -q -m live         # smoke tests against the real Ollama models
 .venv/bin/python -m pytest tests/test_schema.py::test_name -q   # single test
 .venv/bin/alembic upgrade head                                  # apply migrations to zora_dev
 .venv/bin/alembic revision --autogenerate -m "message"          # new migration
@@ -142,6 +145,10 @@ The agent (`app/agent/`) runs fixed steps: `extract` (LLM reads notes into requi
 The CSV format is in `data/plan_facts/plan_facts.template.csv`. Always load the complete file: facts absent from it are flagged `needs_review`. A flag clears only when the fact is reloaded with a newer `verified_at`.
 
 Tests migrate `zora_test` from scratch and downgrade it afterwards, so never point `TEST_DATABASE_URL` at a database with data in it.
+
+Automatic tests never call a real model: they use fakes (`FakeLLM`, `FlatEmbedder`, `httpx.MockTransport`). A test that needs the real Ollama models must be marked `live` (`pytestmark = pytest.mark.live`, see `tests/test_live.py`); the conftest hook skips live tests unless `ZORA_LIVE_TESTS=1`, and always when `CI` is set. Run the live tests after changing `LLM_MODEL`, `EMBEDDING_MODEL` or Ollama. The model evaluations (`app.evaluation.*`) need the real models and data, so they run on the Mac, never in CI.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push. The **backend** job uses a `pgvector/pgvector:pg18` Postgres service, installs `requirements-dev.txt` on Python 3.12, runs `alembic upgrade head` and `alembic check` on `zora_test`, then `pytest -q` with `OLLAMA_URL` pointed at a closed port and `DATABASE_URL` at a database that does not exist, so a test that reached for a real model or the dev database would fail. The **frontend** job runs `npm ci`, `npm run lint`, `npm test` and `npm run build` on Node 20. Keep CI green: check the run after pushing (`gh run list`, `gh run watch`).
 
 ## Current first version
 

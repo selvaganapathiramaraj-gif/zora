@@ -1,0 +1,4 @@
+# Development and test tools, on top of the app's own requirements.
+# Install with: .venv/bin/pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==8.4.2
