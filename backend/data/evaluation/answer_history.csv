@@ -1,0 +1,106 @@
+run_at,note,case_file,case_file_hash,llm_model,case,ok,got,problems,removed
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"1 sentence, 1 feature",,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"2 sentences, 1 feature",,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,False,"1 sentence, 1 feature",no expected page cited,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"1 sentence, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,2 sentences,,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,True,"1 sentence, 1 feature",,
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 1 uncited",,uncited: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,False,"1 sentence, 1 feature, removed 1 ungrounded",no expected page cited,ungrounded: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,False,"no answer, 1 feature, removed 1 uncited",no answer (expected one),uncited: 1
+2026-11-14T10:08:53+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"2 sentences, 1 feature",,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"1 sentence, 1 feature",,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"2 sentences, 1 feature",,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,False,"1 sentence, 1 feature",no expected page cited,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"1 sentence, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,2 sentences,,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,True,"1 sentence, 1 feature",,
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 1 uncited",,uncited: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,False,"1 sentence, 1 feature, removed 1 ungrounded",no expected page cited,ungrounded: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,False,"no answer, 1 feature, removed 1 uncited",no answer (expected one),uncited: 1
+2026-11-14T10:13:46+00:00,first answer baseline,answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"2 sentences, 1 feature",,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"1 sentence, 1 feature",,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"2 sentences, 1 feature",,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,False,"1 sentence, 1 feature",no expected page cited (cited: books/help/projects/basic-functions.html),
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"1 sentence, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,2 sentences,,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,True,"1 sentence, 1 feature",,
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 1 uncited",,uncited: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,False,"1 sentence, 1 feature, removed 1 ungrounded",no expected page cited (cited: books/help/vendor-portal/),ungrounded: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,False,"no answer, 1 feature, removed 1 uncited",no answer (expected one),uncited: 1
+2026-11-14T10:33:39+00:00,before ranking fixes,answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"2 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"2 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"2 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,False,"2 sentences, 1 feature",no expected page cited (cited: books/help/projects/basic-functions.html),
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"1 sentence, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,2 sentences,,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,True,"2 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 1 uncited",,uncited: 1
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 ungrounded, 1 absence",,ungrounded: 1; absence: 1
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,False,"1 sentence, 1 feature, removed 1 ungrounded",no expected page cited (cited: books/help/vendor-portal/),ungrounded: 1
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,False,2 sentences,answered with 2 sentence(s) (expected no answer),
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,True,"3 sentences, 1 feature",,
+2026-11-14T10:38:00+00:00,(1) product names dropped from keyword query only,answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"1 sentence, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"2 sentences, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"3 sentences, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,True,"1 sentence, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"4 sentences, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,1 sentence,,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,True,"1 sentence, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 1 uncited",,uncited: 1
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 absence",,absence: 1
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,False,"2 sentences, 1 feature, removed 1 ungrounded","no expected page cited (cited: books/help/getting-started/zoho-books.html, books/help/customer-portal/)",ungrounded: 1
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,True,"3 sentences, 1 feature",,
+2026-11-14T10:43:46+00:00,(2) find_sources k=MAX_SOURCES per product (was 3); change 1 reverted,answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"2 sentences, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"1 sentence, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"3 sentences, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,True,"1 sentence, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"1 sentence, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,2 sentences,,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,True,"1 sentence, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 2 ungrounded",,ungrounded: 2
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,True,"1 sentence, 1 feature, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,True,"4 sentences, 1 feature",,
+2026-11-14T10:49:37+00:00,(3) best top-3 keyword-only hit takes the last answer extract slot; with (2),answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"2 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Coupons,True,"2 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Proration,True,"3 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Budgets,True,"2 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Dunning,True,"1 sentence, 1 feature, removed 1 plan or price, 1 ungrounded",,plan or price: 1; ungrounded: 1
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Approvals,True,"2 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor portal,True,"4 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Recurring invoices,True,1 sentence,,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Vendor bill upload,False,"2 sentences, 1 feature","no expected page cited (cited: procurement/help/settings/setup-and-configurations/vendor-portal-preferences/, procurement/help/vendor-portal/purchase-orders/)",
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Hotel booking,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Website,True,"no answer, removed 1 absence",,absence: 1
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Bank statement import,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment recording,False,"1 sentence, 1 feature, removed 1 ungrounded",no expected page cited (cited: books/help/customer-portal/),ungrounded: 1
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Payment reminders,True,"no answer, removed 1 ungrounded",,ungrounded: 1
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,Metered billing,True,"3 sentences, 1 feature",,
+2026-11-14T10:58:30+00:00,(4) experiment: cross-encoder Xenova/ms-marco-MiniLM-L-6-v2 re-ranks 20 hybrid + top-3 keyword candidates (not adopted unless better),answer_questions.csv,08c181a5f7bc,qwen3:4b,E-way bill,True,"2 sentences, 1 feature",,

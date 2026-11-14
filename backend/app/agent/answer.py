@@ -32,6 +32,8 @@ from app.retrieval.search import SearchResult, has_good_evidence, search
 
 MAX_FEATURES = 3
 MAX_SOURCES = 5
+# A keyword match ranked this high or better may take the last extract slot (find_sources).
+KEYWORD_SLOT_RANK = 3
 PRODUCT_WORDS = {"Zoho Books": "books", "Zoho Billing": "billing", "Zoho Procurement": "procurement"}
 
 FEATURES_SYSTEM = """You match a consultant's question about Zoho Books, Zoho Billing or \
@@ -218,11 +220,22 @@ def find_sources(session: Session, embedder: Embedder, question: str, products: 
     # The full question is searched: without product names, a matching page dropped below the
     # similarity gate and an unrelated question did not (2026-11-14).
     if products:
-        hits = [hit for product in products for hit in search(session, embedder, question, product=product, k=3)]
+        hits = [hit for product in products for hit in search(session, embedder, question, product=product, k=MAX_SOURCES)]
     else:
         hits = search(session, embedder, question, k=MAX_SOURCES)
     unique = {(hit.url, hit.content): hit for hit in hits}
-    return sorted(unique.values(), key=lambda h: h.similarity or 0, reverse=True)[:MAX_SOURCES]
+    chosen = sorted(unique.values(), key=lambda h: h.similarity or 0, reverse=True)[:MAX_SOURCES]
+    # A page that matches the question's exact words can be far from it in meaning (the
+    # payments-received pages, 2026-11-14), so the best top-3 keyword match that is not
+    # already chosen takes the last slot. It never counts towards the similarity gate.
+    keyword = [hit for product in (products or [None])
+               for hit in search(session, embedder, question, product=product, k=KEYWORD_SLOT_RANK, mode="keyword")]
+    taken = {(hit.url, hit.content) for hit in chosen}
+    extra = next((hit for hit in sorted(keyword, key=lambda h: h.keyword_rank or 99)
+                  if (hit.url, hit.content) not in taken), None)
+    if extra:
+        chosen = chosen[:MAX_SOURCES - 1] + [extra]
+    return chosen
 
 
 _PLAN_WORDS = re.compile(

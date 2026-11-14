@@ -271,3 +271,31 @@ def test_word_forms_still_match():
 def test_trial_offers_are_removed_like_prices():
     kept, notices = check_sentences([Sentence("Sign up for the free 14-day trial.", [1])], 1, PLANS)
     assert kept == [] and [n.code for n in notices] == ["answer_plan_or_price_removed"]
+
+
+# ---- which extracts the model sees ----
+
+def hit(url, similarity=None, keyword_rank=None, content="text"):
+    return SearchResult("Zoho Books", url, None, None, content, 0.0, None, keyword_rank, similarity)
+
+
+def test_a_top_keyword_match_takes_the_last_extract_slot(monkeypatch):
+    meaning = [hit(f"https://www.zoho.com/in/books/help/m{n}/", similarity=0.8 - n / 100) for n in range(5)]
+    words = [hit("https://www.zoho.com/in/books/help/m0/", keyword_rank=1),  # already chosen
+             hit("https://www.zoho.com/in/books/help/payments-received/", keyword_rank=2)]
+
+    def fake_search(session, embedder, question, product=None, k=5, mode="hybrid", **_):
+        assert k == (answer.KEYWORD_SLOT_RANK if mode == "keyword" else answer.MAX_SOURCES)
+        return words if mode == "keyword" else meaning
+
+    monkeypatch.setattr(answer, "search", fake_search)
+    chosen = answer.find_sources(None, FlatEmbedder(), "How do I record a payment?", ["Zoho Books"])
+    assert len(chosen) == answer.MAX_SOURCES
+    assert [h.url.split("/help/")[1] for h in chosen] == ["m0/", "m1/", "m2/", "m3/", "payments-received/"]
+
+
+def test_no_keyword_slot_when_the_keyword_matches_are_already_chosen(monkeypatch):
+    meaning = [hit(f"https://www.zoho.com/in/books/help/m{n}/", similarity=0.8 - n / 100) for n in range(3)]
+    monkeypatch.setattr(answer, "search", lambda *a, mode="hybrid", **k: meaning[:1] if mode == "keyword" else meaning)
+    chosen = answer.find_sources(None, FlatEmbedder(), "Coupons?", ["Zoho Books"])
+    assert [h.url for h in chosen] == [h.url for h in meaning]

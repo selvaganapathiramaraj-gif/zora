@@ -1,0 +1,16 @@
+name,question,should_answer,expected_features,must_not_features,expected_pages,must_notices,must_not_notices,note
+Coupons,How do I create a discount coupon in Zoho Billing?,yes,Zoho Billing: Coupon management,,product-catalog/coupons,,,Answered on 2026-11-14.
+Proration,How does proration work when a subscription is upgraded in Zoho Billing?,yes,Zoho Billing: Prorated upgrade and downgrade,,subscriptions/proration,,,Answered on 2026-11-14.
+Budgets,How do I set up a budget in Zoho Books?,yes,Zoho Books: Budgeting,,accountant/budgets,,,Answered on 2026-11-14.
+Dunning,How do dunning retries work for failed payments in Zoho Billing?,yes,Zoho Billing: Dunning rules,,dunning-management,,,Answered on 2026-11-14.
+Approvals,How do I set up multi-level approval for purchase orders in Zoho Procurement?,yes,Zoho Procurement: Approval workflows,,settings/approvals;approvals-for-purchase-orders,,,Answered on 2026-11-14.
+Vendor portal,What can a vendor do in the vendor portal in Zoho Procurement?,yes,Zoho Procurement: Self-service vendor portal with collaborative chats,,vendor-portal,,,Answered on 2026-11-14.
+Recurring invoices,How do I create a recurring invoice in Zoho Books?,yes,,Zoho Books: e-Invoicing,recurring-invoice,,,Answered on 2026-11-14. A recurring invoice is not e-invoicing.
+Vendor bill upload,Can a vendor upload an invoice in Zoho Procurement?,yes,,,vendor-portal/invoices;invoice,,,Answered on 2026-11-14.
+Hotel booking,How do I record a hotel room booking in Zoho Books?,no,,Zoho Books: Timesheet and billing,,,,The help pages do not cover this; the made-up answer was removed on 2026-11-14.
+Website,Can I build a company website with Zoho Books?,no,,,,,,Not something these products do; the answer was removed on 2026-11-14.
+Bank statement import,How do I import a bank statement in Zoho Books?,no,,,,,,Its help page was not in help_sources.csv on 2026-11-14. Change to yes and add the page address once it is.
+Payment recording,How do I record a payment received from a customer in Zoho Books?,yes,,,payments-received,,,Removed as unsupported on 2026-11-14 although the payments-received pages are loaded: a known miss until fixed.
+Payment reminders,How do I send automatic payment reminders in Zoho Books?,no,,,,,,Its help page was not in help_sources.csv on 2026-11-14. Change to yes and add the page address once it is.
+Metered billing,How does metered billing work in Zoho Billing?,yes,Zoho Billing: Metered billing,,usage-billing;metered-billing,,,Added for coverage; not one of the 2026-11-14 questions.
+E-way bill,How do I generate an e-way bill in Zoho Books?,yes,Zoho Books: E-Way Bills,,e-way-bill,,,Added for coverage; not one of the 2026-11-14 questions.
