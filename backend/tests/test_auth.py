@@ -32,7 +32,7 @@ def user(engine):
 
 
 def client(engine, **options):
-    options.setdefault("assess", lambda notes, user_id=None: fake_assessment())
+    options.setdefault("assess", lambda notes, user_id=None, as_notes=False, as_question=False: fake_assessment())
     return TestClient(create_app(checks=lambda: {"database": True}, engine=engine, **options))
 
 
@@ -91,7 +91,7 @@ def test_behind_the_tunnel_one_visitor_cannot_lock_out_another(engine, user):
     auth.create_user(engine, "kumar", "Kumar S", PASSWORD)
     # As cloudflared does: every request reaches the app from this machine.
     app = TestClient(
-        create_app(lambda notes, user_id=None: fake_assessment(), checks=lambda: {"database": True}, engine=engine,
+        create_app(lambda notes, user_id=None, as_notes=False, as_question=False: fake_assessment(), checks=lambda: {"database": True}, engine=engine,
                    limiter=auth.LoginLimiter(max_failures=3, lockout_seconds=900), trust_cloudflare=True),
         client=("127.0.0.1", 50000),
     )
@@ -174,7 +174,7 @@ def test_health_needs_no_sign_in_and_root_goes_to_the_app(engine):
 
 def test_drafts_record_who_ran_them(engine, user):
     seen = []
-    app = client(engine, assess=lambda notes, user_id=None, as_notes=False: seen.append(user_id) or fake_assessment())
+    app = client(engine, assess=lambda notes, user_id=None, as_notes=False, as_question=False: seen.append(user_id) or fake_assessment())
     sign_in(app)
     assert app.post("/api/drafts", json={"notes": "notes"}, headers=HEADERS).status_code == 200
     with Session(engine) as session:

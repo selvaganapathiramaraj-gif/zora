@@ -15,6 +15,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from app.agent import pipeline
+from app.agent.answer import Answered
 from app.agent.llm import LLM
 from app.agent.pipeline import Assessment, Routed
 from app.db.models import AgentRun
@@ -70,8 +71,10 @@ def run_and_record(
     run: Callable = pipeline.run,
     user_id: str | None = None,
     as_notes: bool = False,
-) -> Assessment | Routed:
-    """Run the agent, record the outcome, and return the result or re-raise the error."""
+    as_question: bool = False,
+) -> Assessment | Routed | Answered:
+    """Run the agent, record the outcome, and return the result or re-raise the error.
+    A question is recorded as counts and codes only, like a draft: never its wording."""
     started = time.perf_counter()
     base = {
         "user_id": user_id,
@@ -82,7 +85,10 @@ def run_and_record(
     }
     try:
         with Session(engine) as session:
-            assessment = run(session, llm, embedder, notes, as_notes=as_notes)
+            if as_question:
+                assessment = run(session, llm, embedder, notes, as_notes=as_notes, as_question=True)
+            else:
+                assessment = run(session, llm, embedder, notes, as_notes=as_notes)
     except Exception as exc:
         duration = round(time.perf_counter() - started, 2)
         step = getattr(exc, "zora_step", "unknown")
@@ -95,6 +101,19 @@ def run_and_record(
         raise
 
     duration = round(time.perf_counter() - started, 2)
+    if isinstance(assessment, Answered):
+        counts = {
+            "features": len(assessment.facts),
+            "sources": len(assessment.sources),
+            "sentences": len(assessment.sentences),
+            "evidence_good": int(assessment.good_evidence),
+        }
+        notices = dict(Counter(n.code for n in assessment.warnings))
+        _save(engine, AgentRun(status="answered", duration_seconds=duration, timings=assessment.timings,
+                               counts=counts, notices=notices, **base))
+        log.info("question answered seconds=%s counts=%s notices=%s fingerprint=%s",
+                 duration, counts, notices, base["notes_fingerprint"])
+        return assessment
     if isinstance(assessment, Routed):
         notices = dict(Counter(n.code for n in assessment.warnings))
         notices[f"routed_{assessment.route}"] = 1

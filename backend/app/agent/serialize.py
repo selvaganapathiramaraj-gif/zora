@@ -4,6 +4,7 @@ This goes to the browser that sent the notes and is never stored. It has
 the same content as the Markdown report, in a shape the screens can lay out.
 """
 
+from app.agent.answer import Answered
 from app.agent.guardrails import has_amounts
 from app.agent.pipeline import Assessment, Routed
 
@@ -29,6 +30,11 @@ SEVERITY = {
     "evidence_example_amounts": "info",
     "sent_as_notes": "info",
     "router_unavailable": "info",
+    "sent_as_question": "info",
+    "answer_uncited_removed": "medium",
+    "answer_plan_or_price_removed": "medium",
+    "answer_absence_removed": "medium",
+    "answer_ungrounded_removed": "medium",
 }
 
 
@@ -63,7 +69,52 @@ def _check(c) -> dict:
     }
 
 
-def to_dict(a: Assessment | Routed) -> dict:
+def answer_dict(a: Answered) -> dict:
+    """An answer to a question about Zoho. Plan rows come from verified facts, never the model."""
+    return {
+        "kind": "answer",
+        "notes_fingerprint": a.question_fingerprint,
+        "created_at": a.created_at.isoformat(),
+        "notices": _notices(a.warnings),
+        "good_evidence": a.good_evidence,
+        "sentences": [{"text": s.text, "sources": s.sources} for s in a.sentences],
+        "sources": [
+            {
+                "number": number,
+                "product": hit.product,
+                "url": hit.url,
+                "title": hit.title,
+                "heading_path": hit.heading_path,
+                "example_amounts": has_amounts(hit.content),
+            }
+            for number, hit in enumerate(a.sources, 1)
+        ],
+        "facts": [
+            {
+                "product": f.product,
+                "feature": f.feature,
+                "plans": [
+                    {
+                        "plan": p.plan,
+                        "availability": p.availability,
+                        "limit_value": float(p.limit_value) if p.limit_value is not None else None,
+                        "limit_unit": p.limit_unit,
+                        "needs_review": p.needs_review,
+                        "source_url": p.source_url,
+                        "verified_at": p.verified_at.isoformat(),
+                    }
+                    for p in f.plans
+                ],
+            }
+            for f in a.facts
+        ],
+        "timings": a.timings,
+    }
+
+
+def to_dict(a: Assessment | Routed | Answered) -> dict:
+    if isinstance(a, Answered):
+        return answer_dict(a)
     if isinstance(a, Routed):
         return routed_dict(a)
     v = a.data_version

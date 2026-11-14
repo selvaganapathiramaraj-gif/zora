@@ -6,8 +6,9 @@ Run: .venv/bin/uvicorn app.web.main:app --host 127.0.0.1 --port 8000
   /api/login       POST {"username", "password"} -> sets the session cookie
   /api/logout      POST
   /api/me          the signed-in user, or 401
-  /api/drafts      POST {"notes": "...", "as_notes": false} -> the assessment as JSON, or
-                   {"kind": "routed"} when the text is not client notes (signed in)
+  /api/drafts      POST {"notes": "...", "as_notes": false, "as_question": false} -> the
+                   assessment as JSON, {"kind": "answer"} for a question about Zoho, or
+                   {"kind": "routed"} when the text is neither (signed in)
   /api/stats       recent runs, counts and codes only (signed in)
   /api/health      database, Ollama and both models (no sign-in; booleans only)
 
@@ -38,6 +39,7 @@ from app import auth
 from app.agent import observe, serialize
 from app.agent.extract import ExtractionError
 from app.agent.llm import LLMError, OllamaLLM
+from app.agent.answer import Answered
 from app.agent.pipeline import Assessment, Routed
 from app.config import settings
 from app.retrieval.embeddings import EmbeddingError, OllamaEmbedder
@@ -54,10 +56,12 @@ ENGINE = create_engine(settings.database_url, pool_pre_ping=True)
 AGENT_ERRORS = (ExtractionError, LLMError, EmbeddingError)
 
 
-def real_assessment(notes: str, user_id: str | None = None, as_notes: bool = False) -> Assessment | Routed:
+def real_assessment(notes: str, user_id: str | None = None, as_notes: bool = False,
+                    as_question: bool = False) -> Assessment | Routed | Answered:
     llm = OllamaLLM(settings.ollama_url, settings.llm_model)
     embedder = OllamaEmbedder(settings.ollama_url, settings.embedding_model)
-    return observe.run_and_record(ENGINE, llm, embedder, notes, user_id=user_id, as_notes=as_notes)
+    return observe.run_and_record(ENGINE, llm, embedder, notes, user_id=user_id, as_notes=as_notes,
+                                  as_question=as_question)
 
 
 def real_checks(engine: Engine = ENGINE) -> dict:
@@ -97,8 +101,10 @@ def client_address(request: Request, trust_cloudflare: bool) -> str:
 
 class DraftRequest(BaseModel):
     notes: str
-    # The consultant chose to treat the text as client notes, so the router is skipped.
+    # The consultant chose to treat the text as client notes, or as a question about Zoho,
+    # so the router is skipped.
     as_notes: bool = False
+    as_question: bool = False
 
 
 class LoginRequest(BaseModel):
@@ -185,7 +191,7 @@ def create_app(
         if not busy.acquire(blocking=False):
             return JSONResponse({"detail": "Another draft is being created. Please try again in a minute."}, status_code=503)
         try:
-            result = assess(notes, user_id=user.id, as_notes=body.as_notes)
+            result = assess(notes, user_id=user.id, as_notes=body.as_notes, as_question=body.as_question)
         except AGENT_ERRORS as exc:
             message = f"The draft could not be created: {exc}. Check that Ollama is running, then try again."
             return JSONResponse({"detail": message}, status_code=502)

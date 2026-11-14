@@ -1,4 +1,4 @@
-import type { Assessment } from '../types'
+import type { Answer, Assessment } from '../types'
 
 // Invented test data, never real Zoho facts.
 export function assessment(overrides: Partial<Assessment> = {}): Assessment {
@@ -66,6 +66,35 @@ export function assessment(overrides: Partial<Assessment> = {}): Assessment {
       min_similarity: 0.65,
     },
     timings: { extract: 1, eligibility: 0, evidence: 0.1 },
+    ...overrides,
+  }
+}
+
+// Invented test data, never real Zoho facts.
+export function answer(overrides: Partial<Answer> = {}): Answer {
+  return {
+    kind: 'answer',
+    notes_fingerprint: 'abc',
+    created_at: '2026-11-14T00:00:00Z',
+    notices: [],
+    good_evidence: true,
+    sentences: [{ text: 'Coupons give discounts on plans.', sources: [1] }],
+    sources: [
+      { number: 1, product: 'Zoho Billing', url: 'https://www.zoho.com/in/billing/help/coupons/', title: 'Coupons', heading_path: 'Coupons > New', example_amounts: true },
+      { number: 2, product: 'Zoho Billing', url: 'https://www.zoho.com/in/billing/help/other/', title: 'Other', heading_path: null, example_amounts: false },
+    ],
+    facts: [
+      {
+        product: 'Zoho Billing',
+        feature: 'Coupon management',
+        plans: [
+          { plan: 'Test Plan 1', availability: 'not_included', limit_value: null, limit_unit: null, needs_review: false, source_url: 'https://www.zoho.com/in/billing/test-plans', verified_at: '2026-11-01' },
+          { plan: 'Test Plan 2', availability: 'limited', limit_value: 10, limit_unit: 'users', needs_review: false, source_url: 'javascript:alert(1)', verified_at: '2026-11-01' },
+          { plan: 'Test Plan 3', availability: 'included', limit_value: null, limit_unit: null, needs_review: true, source_url: null, verified_at: '2026-11-01' },
+        ],
+      },
+    ],
+    timings: {},
     ...overrides,
   }
 }

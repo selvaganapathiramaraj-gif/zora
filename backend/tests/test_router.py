@@ -8,8 +8,10 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.agent import observe, pipeline, router, serialize
+from app.agent.answer import Answered
 from app.agent.llm import LLMError
 from app.db.models import EMBEDDING_DIMENSION, AgentRun, Base
+from app.retrieval.search import MIN_SIMILARITY
 from app.web import stats
 
 QUESTION = "What is the major difference between Zoho Billing and Zoho Books?"
@@ -106,14 +108,34 @@ def run(engine, llm, notes=QUESTION, **options):
         return pipeline.run(session, llm, FlatEmbedder(), notes, **options)
 
 
-@pytest.mark.parametrize("model_answer, label", [(QUESTION_ANSWER, router.ZOHO_QUESTION),
-                                                 (OFF_TOPIC_ANSWER, router.OFF_TOPIC)])
-def test_text_that_is_not_client_notes_makes_no_draft(engine, model_answer, label):
-    llm = FakeLLM(model_answer)
-    result = run(engine, llm, "Plan for the outing" if label == router.OFF_TOPIC else QUESTION)
-    assert isinstance(result, pipeline.Routed) and result.route == label
+@pytest.fixture(autouse=True)
+def calibrated(monkeypatch):
+    # Questions are answered from help pages, which needs a similarity gate for the embedder.
+    monkeypatch.setitem(MIN_SIMILARITY, FlatEmbedder.model, 0.65)
+
+
+def test_off_topic_text_makes_no_draft(engine):
+    llm = FakeLLM(OFF_TOPIC_ANSWER)
+    result = run(engine, llm, "Plan for the outing")
+    assert isinstance(result, pipeline.Routed) and result.route == router.OFF_TOPIC
     assert llm.systems == [router.SYSTEM]  # the drafting model was never called
     assert set(result.timings) == {"route"}
+
+
+def test_a_question_about_zoho_is_answered_not_drafted(engine):
+    llm = FakeLLM(QUESTION_ANSWER)
+    result = run(engine, llm)
+    assert isinstance(result, Answered) and result.route == router.ZOHO_QUESTION
+    # No catalogue and no help pages: no feature call and no answer call.
+    assert llm.systems == [router.SYSTEM]
+    assert result.sentences == [] and not result.good_evidence
+
+
+def test_asking_as_a_question_skips_the_router_and_says_so(engine):
+    llm = FakeLLM()
+    result = run(engine, llm, "They need coupons", as_question=True)
+    assert isinstance(result, Answered) and llm.systems == []
+    assert [n.code for n in result.warnings] == ["sent_as_question"]
 
 
 def test_routed_text_still_gets_input_checks(engine):
@@ -142,17 +164,30 @@ def test_a_router_failure_drafts_anyway_and_says_so(engine):
 
 
 def test_a_routed_run_is_recorded_without_the_text(engine):
-    secret = "Kalyani Fabrics asks why Billing needs plans"
-    result = observe.run_and_record(engine, FakeLLM(QUESTION_ANSWER), FlatEmbedder(), secret)
+    secret = "Kalyani Fabrics plans the staff outing"
+    result = observe.run_and_record(engine, FakeLLM(OFF_TOPIC_ANSWER), FlatEmbedder(), secret)
     with Session(engine) as session:
         [record] = session.scalars(select(AgentRun)).all()
     assert isinstance(result, pipeline.Routed)
     assert record.status == "routed" and record.failed_step is None
-    assert record.notices == {"routed_zoho_question": 1}
+    assert record.notices == {"routed_off_topic": 1}
     assert "Kalyani" not in str({c.name: getattr(record, c.name) for c in AgentRun.__table__.columns})
 
     data = stats.to_json(stats.collect(engine))
     assert data["routed"] == 1 and data["failed"] == 0 and data["count"] == 1
+
+
+def test_an_answered_question_is_recorded_without_the_text(engine):
+    secret = "Kalyani Fabrics asks why Billing needs plans"
+    result = observe.run_and_record(engine, FakeLLM(QUESTION_ANSWER), FlatEmbedder(), secret)
+    with Session(engine) as session:
+        [record] = session.scalars(select(AgentRun)).all()
+    assert isinstance(result, Answered)
+    assert record.status == "answered" and record.counts["evidence_good"] == 0
+    assert "Kalyani" not in str({c.name: getattr(record, c.name) for c in AgentRun.__table__.columns})
+
+    data = stats.to_json(stats.collect(engine))
+    assert data["answered"] == 1 and data["answered_without_evidence"] == 1 and data["routed"] == 0
 
 
 def test_a_routed_result_is_sent_to_the_screen_without_model_wording():

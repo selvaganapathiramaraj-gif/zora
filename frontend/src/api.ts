@@ -41,9 +41,12 @@ const post = <T>(path: string, body?: unknown) =>
 export const signIn = (username: string, password: string) => post<User>('/api/login', { username, password })
 export const signOut = () => post<{ ok: boolean }>('/api/logout')
 export const getMe = () => call<User>('/api/me')
-/** asNotes: the consultant chose to treat the text as client notes, so the server skips the router. */
-export const createDraft = (notes: string, asNotes = false) =>
-  post<DraftResult>('/api/drafts', asNotes ? { notes, as_notes: true } : { notes })
+/** The consultant can skip the router: 'notes' drafts the text, 'question' answers it. */
+export type SendAs = 'auto' | 'notes' | 'question'
+export const createDraft = (notes: string, sendAs: SendAs = 'auto') => {
+  const body = sendAs === 'notes' ? { notes, as_notes: true } : sendAs === 'question' ? { notes, as_question: true } : { notes }
+  return post<DraftResult>('/api/drafts', body)
+}
 export const getStats = () => call<Stats>('/api/stats')
 export const getHealth = () => call<Health>('/api/health', {}, { allowError: true })
 

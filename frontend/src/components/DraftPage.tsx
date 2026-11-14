@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ApiError, createDraft } from '../api'
+import { ApiError, createDraft, type SendAs } from '../api'
 import type { DraftResult } from '../types'
+import { AnswerView } from './AnswerView'
 import { Report } from './Report'
 import { RoutedNotice } from './RoutedNotice'
 
@@ -15,19 +16,29 @@ const STEPS = [
   { until: Infinity, label: 'Finding evidence in help pages' },
 ]
 
-function Progress({ seconds }: { seconds: number }) {
-  const current = STEPS.findIndex((s) => seconds < s.until)
+// Answering a question: one short model call for features, a search, and one for the answer.
+const QUESTION_STEPS = [
+  { until: 6, label: 'Reading the question (AI model)' },
+  { until: 9, label: 'Looking up verified plan facts and help pages' },
+  { until: Infinity, label: 'Writing a short answer from the help pages (AI model)' },
+]
+
+function Progress({ seconds, question }: { seconds: number; question: boolean }) {
+  const steps = question ? QUESTION_STEPS : STEPS
+  const current = steps.findIndex((s) => seconds < s.until)
   return (
     <div className="rounded-lg border border-zoho-blue/30 bg-zoho-blue/5 p-4 text-sm text-slate-800" role="status" aria-live="polite">
-      <div className="font-medium">Creating the draft… {seconds}s</div>
+      <div className="font-medium">{question ? 'Answering' : 'Creating the draft'}… {seconds}s</div>
       <ol className="mt-2 space-y-1">
-        {STEPS.map((step, i) => (
+        {steps.map((step, i) => (
           <li key={step.label} className={i === current ? 'font-medium text-zoho-blue' : i < current ? 'text-zoho-green' : 'text-slate-400'}>
             {i < current ? '✓' : i === current ? '…' : '○'} {step.label}
           </li>
         ))}
       </ol>
-      <p className="mt-2 text-xs text-slate-500">Usually about a minute. Steps are estimated from the time taken.</p>
+      <p className="mt-2 text-xs text-slate-500">
+        {question ? 'Usually under 30 seconds.' : 'Usually about a minute.'} Steps are estimated from the time taken.
+      </p>
     </div>
   )
 }
@@ -36,6 +47,7 @@ export function DraftPage() {
   // Notes live only in this component's memory: never saved in the browser.
   const [notes, setNotes] = useState('')
   const [running, setRunning] = useState(false)
+  const [asking, setAsking] = useState(false)
   const [seconds, setSeconds] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const [assessment, setAssessment] = useState<DraftResult | null>(null)
@@ -49,16 +61,17 @@ export function DraftPage() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    await run(false)
+    await run('auto')
   }
 
-  async function run(asNotes: boolean) {
+  async function run(sendAs: SendAs) {
     if (!notes.trim() || running) return
     setRunning(true)
+    setAsking(sendAs === 'question')
     setError(null)
     setAssessment(null)
     try {
-      setAssessment(await createDraft(notes, asNotes))
+      setAssessment(await createDraft(notes, sendAs))
     } catch (exc) {
       setError(exc instanceof ApiError ? exc.message : 'Something went wrong while creating the draft.')
     } finally {
@@ -74,7 +87,8 @@ export function DraftPage() {
           Client notes
         </label>
         <p className="mt-0.5 text-sm text-slate-600">
-          Meeting notes, MOM or requirement text for Zoho Books, Billing or Procurement (India). Anonymised notes only; they are not stored.
+          Meeting notes, MOM or requirement text for Zoho Books, Billing or Procurement (India), or a question about
+          those products. Anonymised notes only; they are not stored.
         </p>
         <textarea
           id="notes"
@@ -104,6 +118,14 @@ export function DraftPage() {
               </button>
             )}
             <button
+              type="button"
+              onClick={() => run('question')}
+              disabled={running || !notes.trim() || tooLong}
+              className="rounded-md border border-zoho-blue px-4 py-2 text-sm font-medium text-zoho-blue hover:bg-zoho-blue/10 disabled:cursor-not-allowed disabled:border-slate-300 disabled:text-slate-400"
+            >
+              Ask a question
+            </button>
+            <button
               type="submit"
               disabled={running || !notes.trim() || tooLong}
               className="rounded-md bg-zoho-blue px-4 py-2 text-sm font-medium text-white hover:bg-zoho-blue-dark disabled:cursor-not-allowed disabled:bg-slate-300"
@@ -114,13 +136,14 @@ export function DraftPage() {
         </div>
       </form>
 
-      {running && <Progress seconds={seconds} />}
+      {running && <Progress seconds={seconds} question={asking} />}
       {error && (
         <div className="rounded-lg border border-zoho-red/30 bg-zoho-red/10 px-4 py-3 text-sm text-red-900" role="alert">
           {error}
         </div>
       )}
-      {assessment?.kind === 'routed' && <RoutedNotice result={assessment} onSendAnyway={() => run(true)} />}
+      {assessment?.kind === 'routed' && <RoutedNotice result={assessment} onSendAnyway={() => run('notes')} />}
+      {assessment?.kind === 'answer' && <AnswerView answer={assessment} onSendAsNotes={() => run('notes')} />}
       {assessment?.kind === 'assessment' && <Report assessment={assessment} />}
     </div>
   )

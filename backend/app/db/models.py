@@ -251,7 +251,7 @@ class DocumentChunk(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
-AGENT_RUN_STATUSES = ("succeeded", "routed", "failed")
+AGENT_RUN_STATUSES = ("succeeded", "routed", "answered", "failed")
 
 
 class AgentRun(Base):

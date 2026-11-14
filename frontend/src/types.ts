@@ -112,11 +112,44 @@ export interface Routed {
   notices: Notice[]
 }
 
-export type DraftResult = Assessment | Routed
+/** One plan's verified fact for a feature (serialize.answer_dict). Written by code, never the model. */
+export interface AnswerPlanFact {
+  plan: string
+  availability: string
+  limit_value: number | null
+  limit_unit: string | null
+  needs_review: boolean
+  source_url: string | null
+  verified_at: string
+}
+
+export interface AnswerSource {
+  number: number
+  product: string
+  url: string
+  title: string | null
+  heading_path: string | null
+  example_amounts: boolean
+}
+
+/** An answer to a question about Zoho, instead of a draft (serialize.answer_dict). */
+export interface Answer {
+  kind: 'answer'
+  notes_fingerprint: string
+  created_at: string
+  notices: Notice[]
+  good_evidence: boolean
+  sentences: { text: string; sources: number[] }[]
+  sources: AnswerSource[]
+  facts: { product: string; feature: string; plans: AnswerPlanFact[] }[]
+  timings: Record<string, number>
+}
+
+export type DraftResult = Assessment | Routed | Answer
 
 export interface StatsRun {
   created_at: string
-  status: 'succeeded' | 'routed' | 'failed'
+  status: 'succeeded' | 'routed' | 'answered' | 'failed'
   failed_step: string | null
   error_kind: string | null
   duration_seconds: number
@@ -132,6 +165,8 @@ export interface Stats {
   count: number
   failed: number
   routed: number
+  answered?: number
+  answered_without_evidence?: number
   failed_steps: Record<string, number>
   median_seconds: number | null
   median_extract: number | null

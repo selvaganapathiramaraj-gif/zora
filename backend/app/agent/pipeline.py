@@ -11,7 +11,7 @@ from datetime import date, datetime, timezone
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.agent import eligibility, evidence, extract, guardrails, router
+from app.agent import answer, eligibility, evidence, extract, guardrails, router
 from app.agent.eligibility import CONDITIONAL, ProductResult
 from app.agent.llm import LLM
 from app.agent.schemas import Extraction, Notice, Question
@@ -19,7 +19,7 @@ from app.config import settings
 from app.db.models import Feature, IngestionRun, Plan, PlanFeature, Product
 from app.ingestion.plan_facts import ALLOWED_PRODUCTS
 from app.retrieval.embeddings import Embedder
-from app.retrieval.search import MIN_SIMILARITY
+from app.retrieval.search import MIN_SIMILARITY, has_good_evidence
 
 
 @dataclass
@@ -134,12 +134,57 @@ def fingerprint(notes: str) -> str:
     return hashlib.sha256(notes.encode()).hexdigest()[:12]
 
 
+def ask(session: Session, llm: LLM, embedder: Embedder, question: str, warnings: list[Notice],
+        started: datetime, timings: dict[str, float], clock=datetime.now) -> answer.Answered:
+    """Answer a question about Zoho: plan facts by code, explanation from help pages only.
+    On failure the exception gains `zora_step` and `zora_timings`."""
+    step = "features"
+    mark = clock(timezone.utc)
+
+    def lap(name: str) -> None:
+        nonlocal mark
+        now = clock(timezone.utc)
+        timings[name] = (now - mark).total_seconds()
+        mark = now
+
+    try:
+        known = catalogue(session)
+        features = answer.pick_features(llm, question, known, descriptions(session))
+        facts = answer.plan_facts(session, features)
+        lap("features")
+        step = "search"
+        products = answer.named_products(question) or sorted({product for product, _ in features})
+        sources = answer.find_sources(session, embedder, question, products)
+        good = has_good_evidence(sources, embedder.model)
+        lap("search")
+        sentences = []
+        if good:
+            step = "answer"
+            sentences, notices = answer.check_sentences(
+                answer.explain(llm, question, sources), len(sources), plan_names(session),
+                extracts=[hit.content for hit in sources], question=question)
+            warnings = warnings + notices
+            lap("answer")
+    except Exception as exc:
+        exc.zora_step = step
+        exc.zora_timings = timings
+        raise
+    old = [f for item in facts for f in item.plans
+           if (started.date() - f.verified_at).days > settings.plan_facts_max_age_days]
+    if old:
+        warnings = warnings + [Notice("stale_plan_facts", f"{len(old)} plan fact(s) shown here were verified more "
+                                      f"than {settings.plan_facts_max_age_days} days ago; re-check them on Zoho's site.")]
+    return answer.Answered(fingerprint(question), started, sentences, sources if good else [], good, facts,
+                           warnings, timings)
+
+
 def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=datetime.now,
-        as_notes: bool = False) -> Assessment | Routed:
+        as_notes: bool = False, as_question: bool = False) -> Assessment | Routed | answer.Answered:
     """Run every step. On failure the exception gains `zora_step` and `zora_timings`.
 
     The router goes first, unless the consultant chose to send the text as client notes
-    (`as_notes`). Text it judges not to be client notes returns a Routed, with no draft.
+    (`as_notes`) or as a question (`as_question`). A question about Zoho is answered; other
+    text that is not client notes returns a Routed, with no draft.
     """
     timings = {}
     started = clock(timezone.utc)
@@ -155,6 +200,9 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
         mark = started
         if as_notes:
             input_notices.append(Notice("sent_as_notes", "You chose to treat this text as client notes."))
+        elif as_question:
+            input_notices.append(Notice("sent_as_question", "You chose to ask this as a question about Zoho."))
+            return ask(session, llm, embedder, notes, input_notices, started, timings, clock)
         else:
             step = "route"
             decision = router.route(llm, notes)
@@ -164,6 +212,8 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
                     "router_unavailable",
                     "The check for what kind of text this is did not answer, so it was treated as client notes.",
                 ))
+            elif decision.route == router.ZOHO_QUESTION:
+                return ask(session, llm, embedder, notes, input_notices, started, timings, clock)
             elif decision.route != router.CLIENT_NOTES:
                 return Routed(decision.route, fingerprint(notes), started, input_notices, timings)
         step = "catalogue"
@@ -207,8 +257,9 @@ def run(session: Session, llm: LLM, embedder: Embedder, notes: str, clock=dateti
             settings.help_pages_max_age_days,
         )
     except Exception as exc:
-        exc.zora_step = step
-        exc.zora_timings = timings
+        if not hasattr(exc, "zora_step"):  # ask() sets its own step
+            exc.zora_step = step
+            exc.zora_timings = timings
         raise
 
     if not known:

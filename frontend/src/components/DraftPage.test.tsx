@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { assessment } from '../test/fixtures'
+import { answer, assessment } from '../test/fixtures'
 import { DraftPage, MAX_NOTES_CHARS } from './DraftPage'
 
 function respond(status: number, body: unknown) {
@@ -45,6 +45,16 @@ describe('DraftPage', () => {
       notes: 'What is the difference between Billing and Books?',
       as_notes: true,
     })
+  })
+
+  it('asks a question directly and shows the answer', async () => {
+    const fetchMock = respond(200, answer())
+    render(<DraftPage />)
+    await userEvent.type(screen.getByLabelText('Client notes'), 'Does Billing support coupons?')
+    await userEvent.click(screen.getByRole('button', { name: 'Ask a question' }))
+
+    expect(await screen.findByText(/Answer from Zoho's help pages/)).toBeInTheDocument()
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ notes: 'Does Billing support coupons?', as_question: true })
   })
 
   it('shows the server message when the draft fails', async () => {
