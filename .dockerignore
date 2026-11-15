@@ -1,0 +1,17 @@
+# Keep the image small and free of anything private.
+.git
+.github
+**/.env
+**/.DS_Store
+**/__pycache__
+**/.pytest_cache
+backend/.venv
+backend/tests
+# Raw copies of Zoho pages: never published, never in an image.
+backend/data/raw
+backend/data/evaluation
+frontend/node_modules
+frontend/dist
+backups
+docs
+*.md

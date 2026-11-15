@@ -72,3 +72,14 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file is valid
+        run: docker compose config --quiet
+        env:
+          POSTGRES_PASSWORD: ci-only
+      - name: App image builds
+        run: docker build -t zora-app .

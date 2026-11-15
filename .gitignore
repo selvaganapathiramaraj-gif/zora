@@ -10,3 +10,7 @@ backend/data/raw/
 
 # Built front end (rebuild with `npm run build` in frontend/).
 frontend/dist/
+
+# Database backups (deploy/backup.sh): private, never committed.
+backups/
+*.dump

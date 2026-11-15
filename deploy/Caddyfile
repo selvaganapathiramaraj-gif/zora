@@ -1,0 +1,7 @@
+# The only public entry to ZORA. SITE_ADDRESS comes from .env:
+#   :80                 plain HTTP, for local testing
+#   zora.example.com    HTTPS, certificate fetched and renewed automatically
+{$SITE_ADDRESS} {
+	encode gzip
+	reverse_proxy app:8000
+}
