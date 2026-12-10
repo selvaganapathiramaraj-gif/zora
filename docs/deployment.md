@@ -56,6 +56,10 @@ sh deploy/restore.sh backups/mac-zora_dev.dump
 
 ### 1. Create the server (AWS console)
 
+Shortcut: `deploy/aws-create-server.sh` does all of step 1 (key pair, security group, server, Elastic IP) plus a monthly budget alarm. Upload it to **AWS CloudShell** (Actions → Upload file) and run `MY_IP=<your public IP> ALERT_EMAIL=<you> bash aws-create-server.sh`. It defaults to Mumbai and `m7i-flex.large` (x86, 8 GB), the largest type a free-plan account may launch; for `m7g.xlarge` (paid plan) add `INSTANCE_TYPE=m7g.xlarge ARCH=arm64`. Then download `zora-key.pem` (Actions → Download file). Run it in CloudShell, not on a computer whose AWS CLI is signed in to another account. On 8 GB servers, add swap before starting the models (`docs/deployment.md` step 3).
+
+Or by hand in the console:
+
 - **EC2 → Launch instance**: Ubuntu Server 24.04 LTS, architecture **64-bit (Arm)**, type **m7g.xlarge**, a key pair for SSH, and a **40 GB gp3** disk (the models, images and database need about 15 GB).
 - **Security group**: SSH (22) from **your IP only**; HTTP (80) and HTTPS (443) from anywhere. Never open 5432, 8000 or 11434.
 - **Elastic IP**: allocate one and associate it with the server, so its address never changes.
@@ -77,6 +81,15 @@ docker compose version                               # check it works
 ```
 
 For S3 backups, also install the AWS CLI: `sudo snap install aws-cli --classic`.
+
+On an 8 GB server (`m7i-flex.large`), add 4 GB of swap so a busy moment slows down instead of crashing:
+
+```sh
+sudo fallocate -l 4G /swapfile && sudo chmod 600 /swapfile
+sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab   # keep it after a restart
+free -h                                                      # Swap: 4.0Gi
+```
 
 ### 4. Get the code
 
