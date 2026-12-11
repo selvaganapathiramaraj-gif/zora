@@ -66,7 +66,7 @@ A consultant reviews every draft. ZORA does not replace them.
 
 ![Recent runs](docs/screenshots/12-stats-runs.png)
 
-<!-- TODO: the Loom video link -->
+**Video walkthrough (about 5 minutes):** [Google Drive](https://drive.google.com/drive/folders/1zA7UaIBgg1NYBGCzGhRk7aKFm7VKK9-8?usp=drive_link)
 
 **More detail:** [docs/design_decisions.md](docs/design_decisions.md) has the full flows, measurements and production plan.
 
