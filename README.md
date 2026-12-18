@@ -6,9 +6,6 @@ A consultant reviews every draft. ZORA does not replace them.
 
 > Not an official Zoho product. Use anonymised notes only.
 
-## Assignment
-
-**Option chosen: Option 1, Chat With Your Docs.** The document collection is 182 official Zoho help pages (1,577 chunks). ZORA answers questions about them with cited extracts, using hybrid retrieval and code checks on every sentence.
 
 **Beyond plain RAG:** ZORA also reads client meeting notes and drafts a product and plan recommendation. The AI reads the notes, but whether a plan has a feature is decided by code against 149 verified plan facts, never by the AI.
 
